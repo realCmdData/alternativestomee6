@@ -4,7 +4,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SECTION_SLUGS = ["essentials", "server-management", "utilities"];
 const isStr = (v: unknown, max = 5000): v is string => typeof v === "string" && v.length <= max;
 const isUrl = (v: unknown) => isStr(v, 500) && (v === "" || /^https:\/\/[^\s]+$/.test(v));
-const isImgSrc = (v: unknown) => isStr(v, 500) && /^(\/showcase\/[\w.-]+|https:\/\/[^\s]+)$/.test(v);
+const isImgSrc = (v: unknown) => isStr(v, 500) && /^(\/(showcase|logos)\/[\w.-]+|https:\/\/[^\s]+)$/.test(v);
 
 // Returns a list of problems; empty means the data is safe to commit and build.
 export function validate(d: unknown): string[] {
@@ -29,6 +29,7 @@ export function validate(d: unknown): string[] {
     botSlugs.add(b?.slug);
     need(isStr(b?.name, 80) && b.name.trim() !== "", `${w}: name is required.`);
     need(isUrl(b?.url) && b.url !== "", `${w}: website must be an https:// link.`);
+    need(b?.logo === undefined || isImgSrc(b.logo), `${w}: logo has an invalid path.`);
     for (const k of ["price", "tagline", "overview", "bestFor", "pricing"] as const) need(isStr(b?.[k]), `${w}: ${k} must be text.`);
     imgs(b?.images, w);
   });
@@ -52,6 +53,7 @@ export function validate(d: unknown): string[] {
       ids.add(e?.id);
       need(isStr(e?.name, 80) && e.name.trim() !== "", `${we}: name is required.`);
       need(isUrl(e?.url), `${we}: website must be an https:// link or empty.`);
+      need(e?.logo === undefined || isImgSrc(e.logo), `${we}: logo has an invalid path.`);
       need(isStr(e?.price, 120), `${we}: price must be short text.`);
       need(isStr(e?.body) && e.body.trim() !== "", `${we}: description is required.`);
       need(e?.verdict === undefined || e.verdict === "avoid", `${we}: unknown verdict.`);

@@ -24,7 +24,11 @@ export default async function Suggest({ searchParams }: { searchParams: Promise<
         <h1>Suggest a bot</h1>
         <p className="lede">Found something that does a MEE6 job for free or for less? Tell us about it.</p>
       </header>
-      <SuggestForm options={options} preset={options.some((o) => o.value === feature) ? feature : undefined} />
+      <SuggestForm
+        options={options}
+        preset={options.some((o) => o.value === feature) ? feature : undefined}
+        sitekey={process.env.NEXT_PUBLIC_HCAPTCHA_SITEKEY}
+      />
     </div>
   );
 }

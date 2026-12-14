@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Crumbs, Prose } from "@/components/bits";
+import { Crumbs, Logo, Price, Prose } from "@/components/bits";
 import { data } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -20,27 +20,16 @@ export default function AllInOne() {
           feature, <Link href="/mee6-plugin-replacements">browse by feature</Link> instead.
         </p>
       </header>
-      <table className="glance" style={{ marginBottom: 72 }}>
-        <caption>At a glance</caption>
-        <thead className="sr-only">
-          <tr><th>Bot</th><th>Best for</th><th>Price</th></tr>
-        </thead>
-        <tbody>
-          {data.allInOne.map((b) => (
-            <tr key={b.slug}>
-              <th scope="row"><Link href={`/all-in-one-replacements/${b.slug}`}>{b.name}</Link></th>
-              <td>{b.tagline}</td>
-              <td style={{ whiteSpace: "nowrap", paddingLeft: 16 }}>{b.price}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="narrow" style={{ width: "100%", maxWidth: 760, marginInline: 0 }}>
+      <div style={{ maxWidth: 760 }}>
         {data.allInOne.map((b) => (
           <section className="entry" key={b.slug}>
             <div className="entry-head">
-              <h2><Link href={`/all-in-one-replacements/${b.slug}`} style={{ color: "inherit" }}>{b.name}</Link></h2>
-              <span className="chip">{b.price}</span>
+              <Logo src={b.logo} name={b.name} size={56} />
+              <div className="entry-title">
+                <h2><Link href={`/all-in-one-replacements/${b.slug}`} style={{ color: "inherit" }}>{b.name}</Link></h2>
+                <span className="muted">{b.tagline}</span>
+              </div>
+              <Price price={b.price} />
             </div>
             <Prose md={b.bestFor} />
             <p style={{ marginTop: 16 }}><Link href={`/all-in-one-replacements/${b.slug}`}>Full review of {b.name}</Link></p>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Carousel from "@/components/Carousel";
-import { Crumbs, JsonLd, Prose } from "@/components/bits";
+import { Crumbs, JsonLd, Logo, Price, Prose } from "@/components/bits";
 import { SITE, data, featurePath } from "@/lib/data";
 import { toText } from "@/lib/markdown";
 
@@ -48,11 +48,12 @@ export default async function BotPage({ params }: { params: Promise<{ slug: stri
       />
       <Crumbs items={[{ href: "/", label: "Home" }, { href: "/all-in-one-replacements", label: "All-in-one bots" }, { label: b.name }]} />
       <header className="page-head">
+        <Logo src={b.logo} name={b.name} size={72} />
         <h1>{b.name}</h1>
         <p className="lede">{b.tagline}</p>
-        <div className="entry-meta" style={{ marginTop: 24, marginBottom: 0 }}>
+        <div className="buy">
+          <Price price={b.price} />
           <a className="btn" href={b.url} target="_blank" rel="noopener">Visit {b.name}</a>
-          <span className="chip">{b.price}</span>
         </div>
       </header>
       <Carousel images={b.images} label={`${b.name} screenshots`} />

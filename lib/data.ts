@@ -5,6 +5,7 @@ export type Entry = {
   id: string;
   name: string;
   url: string;
+  logo?: string;
   price: string;
   body: string;
   images: Shot[];
@@ -21,6 +22,7 @@ export type Bot = {
   slug: string;
   name: string;
   url: string;
+  logo?: string;
   price: string;
   tagline: string;
   overview: string;
@@ -57,3 +59,4 @@ export function featureDescription(f: Feature) {
   const lead = f.mee6.premium ? `MEE6 charges for ${f.title}.` : `Better options than MEE6's ${f.title} plugin.`;
   return `${lead} Free and cheaper alternatives we've tested: ${names.join(", ")}.`;
 }
+

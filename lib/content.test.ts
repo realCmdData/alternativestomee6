@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { toHtml } from "./markdown.ts";
+import { splitPrice } from "./price.ts";
 import { validate } from "./validate.ts";
 
 const data = JSON.parse(readFileSync(new URL("../content/data.json", import.meta.url), "utf8"));
@@ -32,4 +33,11 @@ test("markdown never lets HTML or script links through", () => {
   assert.ok(!out.includes('href="javascript'));
   assert.ok(!out.includes('href="//'));
   assert.ok(!/href="[^"]*"on/.test(out));
+});
+
+test("prices split into a headline and details", () => {
+  assert.deepEqual(splitPrice("Free · Premium from $5/mo"), { free: true, main: "Free", details: ["Premium from $5/mo"] });
+  assert.deepEqual(splitPrice("Free for 25 Actions · €5 for 100"), { free: true, main: "Free", details: ["for 25 Actions", "€5 for 100"] });
+  assert.deepEqual(splitPrice("Free, built into Discord"), { free: true, main: "Free", details: ["built into Discord"] });
+  assert.deepEqual(splitPrice("Not recommended"), { free: false, main: "Not recommended", details: [] });
 });

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Carousel from "@/components/Carousel";
-import { Crumbs, JsonLd, PriceChip, Prose } from "@/components/bits";
+import { Crumbs, JsonLd, Logo, Price, Prose } from "@/components/bits";
 import { SECTIONS, SITE, data, featureDescription, featurePath, type Feature } from "@/lib/data";
 import FeatureList from "@/components/FeatureList";
 
@@ -95,7 +95,7 @@ function FeaturePage({ f }: { f: Feature }) {
         <aside className="mee6" aria-label="What MEE6 offers">
           <div className="mee6-top">
             <strong>On MEE6</strong>
-            {f.mee6.premium ? <span className="chip pay">Premium only · €12/mo</span> : <span className="chip">Free plan</span>}
+            {f.mee6.premium ? <Price price="€12/mo · Premium only" size="m" avoid /> : <Price price="Free plan" size="m" />}
           </div>
           {f.mee6.quote && <blockquote>&ldquo;{f.mee6.quote}&rdquo;</blockquote>}
           <p>
@@ -105,36 +105,22 @@ function FeaturePage({ f }: { f: Feature }) {
         </aside>
       )}
 
-      {f.entries.length > 1 && (
-        <table className="glance">
-          <caption>At a glance</caption>
-          <thead className="sr-only"><tr><th>Bot</th><th>Price</th></tr></thead>
-          <tbody>
-            {f.entries.map((e) => (
-              <tr key={e.id} className={e.verdict === "avoid" ? "avoid" : undefined}>
-                <th scope="row"><a href={`#${e.id}`} style={{ color: "inherit" }}>{e.name}</a></th>
-                <td>{e.price}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-
       {f.entries.map((e, n) => (
         <section key={e.id} id={e.id} className={`entry${e.verdict === "avoid" ? " avoid" : ""}`}>
           <div className="entry-head">
-            <h2>
-              {e.verdict !== "avoid" && <span className="n">{n + 1}</span>}
-              {e.verdict === "avoid" ? `Avoid: ${e.name}` : e.name}
-            </h2>
-          </div>
-          <div className="entry-meta">
-            {e.verdict === "avoid" ? <span className="chip pay">{e.price}</span> : <PriceChip price={e.price} />}
-            {e.url && (
-              <a className="btn small secondary" href={e.url} target="_blank" rel="noopener">
-                Visit {e.name.replace(/ \(.*\)$/, "")}
-              </a>
-            )}
+            <Logo src={e.logo} name={e.name} size={56} />
+            <div className="entry-title">
+              <h2>
+                {e.verdict !== "avoid" && <span className="n">{n + 1}</span>}
+                {e.verdict === "avoid" ? `Avoid: ${e.name}` : e.name}
+              </h2>
+              {e.url && (
+                <a className="visit" href={e.url} target="_blank" rel="noopener">
+                  {new URL(e.url).hostname.replace(/^www\./, "")}
+                </a>
+              )}
+            </div>
+            <Price price={e.price} avoid={e.verdict === "avoid"} />
           </div>
           <Carousel images={e.images} label={`${e.name} screenshots`} />
           <Prose md={e.body} />

@@ -82,6 +82,7 @@ Copy [`.env.example`](.env.example) to `.env.local`, or set these in Vercel:
 | `ADMIN_GITHUB_USERS` | Comma-separated GitHub usernames allowed into `/admin` |
 | `AUTH_SECRET` | 32+ random characters for signing sessions (`openssl rand -base64 32`) |
 | `NEXT_PUBLIC_SITE_URL` | The public URL, used in canonical links and the sitemap |
+| `NEXT_PUBLIC_HCAPTCHA_SITEKEY`, `HCAPTCHA_SECRET` | [hCaptcha](https://dashboard.hcaptcha.com) keys for the suggestion form. Once both are set, every suggestion needs a solved captcha |
 
 ## Contributing
 

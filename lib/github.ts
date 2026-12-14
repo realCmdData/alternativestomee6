@@ -107,6 +107,11 @@ export type Submission = {
   price: string;
   why: string;
   submitter: string;
+  // Added later: older suggestions don't have these.
+  affiliated?: boolean;
+  affiliation?: string;
+  openSource?: boolean;
+  repo?: string;
 };
 export type OpenSubmission = Submission & { number: number; createdAt: string; link: string };
 
@@ -119,6 +124,8 @@ export async function createSubmission(s: Submission) {
     `**Replaces:** ${s.feature}`,
     `**Pricing:** ${s.price || "not given"}`,
     `**Suggested by:** ${s.submitter || "anonymous"}`,
+    `**Connected to the bot:** ${s.affiliated ? `Yes${s.affiliation ? ` (${s.affiliation})` : ""}` : "No"}`,
+    `**Open source:** ${s.openSource ? `Yes, ${s.repo}` : "No"}`,
     "",
     "**Why it belongs on the list**",
     "",

@@ -28,11 +28,11 @@ const blobToB64 = (b: Blob) =>
     r.readAsDataURL(b);
   });
 
-// Downscale to at most 1800px and re-encode as WebP so uploads stay small. GIFs keep their animation.
-async function prepare(file: File) {
+// Downscale (1800px for screenshots, 256px for logos) and re-encode as WebP so uploads stay small. GIFs keep their animation.
+async function prepare(file: File, max: number) {
   if (file.type === "image/gif") return { base64: await blobToB64(file), type: file.type };
   const bmp = await createImageBitmap(file);
-  const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const c = document.createElement("canvas");
   c.width = Math.round(bmp.width * k);
   c.height = Math.round(bmp.height * k);
@@ -113,9 +113,9 @@ export default function Dashboard({ initial, sha: initialSha, submissions, who }
     } else setMsg({ kind: "err", text: res.error, list: "problems" in res ? res.problems : undefined });
   }
 
-  const onUpload = async (file: File, name: string): Promise<Shot | null> => {
+  const onUpload = async (file: File, name: string, max = 1800): Promise<Shot | null> => {
     try {
-      const { base64, type } = await prepare(file);
+      const { base64, type } = await prepare(file, max);
       const res = await upload(base64, type, name);
       if (!res.ok) {
         setMsg({ kind: "err", text: res.error });
@@ -297,7 +297,7 @@ function Toolbar({ onMove, onDelete, view, deleteLabel }: { onMove: (d: number) 
   );
 }
 
-function Images({ images, onChange, previews, onUpload, name }: { images: Shot[]; onChange: (v: Shot[]) => void; previews: Record<string, string>; onUpload: (f: File, name: string) => Promise<Shot | null>; name: string }) {
+function Images({ images, onChange, previews, onUpload, name }: { images: Shot[]; onChange: (v: Shot[]) => void; previews: Record<string, string>; onUpload: Upload; name: string }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const set = (fn: (l: Shot[]) => void) => { const l = structuredClone(images); fn(l); onChange(l); };
@@ -344,7 +344,43 @@ function Images({ images, onChange, previews, onUpload, name }: { images: Shot[]
   );
 }
 
-type EditorProps = { previews: Record<string, string>; onUpload: (f: File, name: string) => Promise<Shot | null>; onMove: (d: number) => void; onDelete: () => void };
+type Upload = (f: File, name: string, max?: number) => Promise<Shot | null>;
+type EditorProps = { previews: Record<string, string>; onUpload: Upload; onMove: (d: number) => void; onDelete: () => void };
+
+function LogoField({ src, name, previews, onUpload, onChange }: { src?: string; name: string; previews: Record<string, string>; onUpload: Upload; onChange: (v?: string) => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="field">
+      <span className="field-label">Logo <span className="muted">(square, shown next to the name)</span></span>
+      <div className="toolbar">
+        {src ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="logo" src={previews[src] ?? src} alt="" width={44} height={44} />
+        ) : (
+          <span className="logo mono" style={{ width: 44, height: 44 }}>{name.trim()[0]?.toUpperCase()}</span>
+        )}
+        <button className="btn small secondary" onClick={() => input.current?.click()} disabled={busy}>{busy ? "Uploading…" : src ? "Replace" : "Upload"}</button>
+        {src && <button className="link-btn danger-text" onClick={() => onChange(undefined)}>Remove</button>}
+      </div>
+      <input
+        ref={input}
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        hidden
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (!f) return;
+          setBusy(true);
+          const shot = await onUpload(f, `${name || "bot"}-logo`, 256);
+          setBusy(false);
+          if (shot) onChange(shot.src);
+        }}
+      />
+    </div>
+  );
+}
 
 function FeatureEditor({ f, change, openEntry, setOpenEntry, previews, onUpload, onMove, onDelete }: EditorProps & { f: Feature; change: (fn: (f: Feature) => void) => void; openEntry: string | null; setOpenEntry: (id: string | null) => void }) {
   const setEntry = (i: number, fn: (e: Entry) => void) => change((x) => fn(x.entries[i]));
@@ -419,9 +455,10 @@ function FeatureEditor({ f, change, openEntry, setOpenEntry, previews, onUpload,
             <Field label="Website" hint="https:// link. Leave empty for built-in Discord features.">
               <Text type="url" value={e.url} onChange={(v) => setEntry(i, (x) => void (x.url = v.trim()))} placeholder="https://" />
             </Field>
-            <Field label="Price" hint="Short. Starts with Free to get the green tag.">
+            <Field label="Price" hint="Starts with Free to show a big green Free. Separate paid tiers with ·, e.g. Free · Premium $5/mo">
               <Text value={e.price} onChange={(v) => setEntry(i, (x) => void (x.price = v))} />
             </Field>
+            <LogoField src={e.logo} name={e.name} previews={previews} onUpload={onUpload} onChange={(v) => setEntry(i, (x) => { if (v) x.logo = v; else delete x.logo; })} />
             <Field label="Verdict">
               <label className="check">
                 <input type="checkbox" checked={e.verdict === "avoid"} onChange={(ev) => setEntry(i, (x) => { if (ev.target.checked) x.verdict = "avoid"; else delete x.verdict; })} />
@@ -445,7 +482,7 @@ function FeatureEditor({ f, change, openEntry, setOpenEntry, previews, onUpload,
 }
 
 function BotEditor({ b, change, previews, onUpload, onMove, onDelete }: EditorProps & { b: Bot; change: (fn: (b: Bot) => void) => void }) {
-  const set = (k: keyof Omit<Bot, "images">) => (v: string) => change((x) => void (x[k] = k === "slug" ? slugify(v) : v));
+  const set = (k: keyof Omit<Bot, "images" | "logo">) => (v: string) => change((x) => void (x[k] = k === "slug" ? slugify(v) : v));
   return (
     <>
       <div className="editor-head">
@@ -456,7 +493,8 @@ function BotEditor({ b, change, previews, onUpload, onMove, onDelete }: EditorPr
         <Field label="Name"><Text value={b.name} onChange={set("name")} /></Field>
         <Field label="URL slug" hint="Changing it breaks existing links."><Text value={b.slug} onChange={set("slug")} /></Field>
         <Field label="Website"><Text type="url" value={b.url} onChange={set("url")} placeholder="https://" /></Field>
-        <Field label="Price"><Text value={b.price} onChange={set("price")} /></Field>
+        <Field label="Price" hint="Separate tiers with ·, e.g. Free · Premium from $5/mo"><Text value={b.price} onChange={set("price")} /></Field>
+        <LogoField src={b.logo} name={b.name} previews={previews} onUpload={onUpload} onChange={(v) => change((x) => { if (v) x.logo = v; else delete x.logo; })} />
         <Field label="Tagline" hint="One sentence, shown on cards and in search results." wide><Text value={b.tagline} onChange={set("tagline")} /></Field>
         <Field label="Overview" hint={MD_HINT} wide><Area value={b.overview} onChange={set("overview")} /></Field>
         <Field label="Who it's for" wide><Area rows={4} value={b.bestFor} onChange={set("bestFor")} /></Field>
@@ -488,6 +526,10 @@ function SubmissionCard({ s, features, onAccept, onDecline }: { s: OpenSubmissio
       </div>
       <p className="small">
         <a href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a> · {s.price || "No price given"} · suggested for <b>{features.find((f) => f.slug === s.feature)?.title ?? s.feature}</b>
+      </p>
+      <p className="small">
+        {s.affiliated === undefined ? null : s.affiliated ? <b className="danger-text">Connected to the bot{s.affiliation ? `: ${s.affiliation}` : ""}</b> : "Not connected to the bot"}
+        {s.openSource !== undefined && <> · {s.openSource && s.repo ? <a href={s.repo} target="_blank" rel="noopener noreferrer">Open source</a> : "Not open source"}</>}
       </p>
       <p style={{ whiteSpace: "pre-wrap" }}>{s.why}</p>
       <div className="toolbar">

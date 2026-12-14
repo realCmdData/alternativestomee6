@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { toHtml } from "@/lib/markdown";
+import { splitPrice } from "@/lib/price";
 
 export const Prose = ({ md }: { md: string }) => <div className="prose" dangerouslySetInnerHTML={{ __html: toHtml(md) }} />;
 
@@ -9,12 +10,27 @@ export const Chevron = () => (
   </svg>
 );
 
-export const PriceChip = ({ price }: { price: string }) => (
-  <span className={`chip${/^free\b/i.test(price) ? " free" : ""}`}>{price}</span>
-);
+// Bot logo, or a lettered tile when there isn't one. Plain <img>: logos are tiny static WebP files.
+export const Logo = ({ src, name, size = 48 }: { src?: string; name: string; size?: number }) =>
+  src ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className="logo" src={src} alt="" width={size} height={size} loading="lazy" decoding="async" />
+  ) : (
+    <span className="logo mono" style={{ width: size, height: size, fontSize: size * 0.45 }} aria-hidden="true">
+      {name.trim()[0]?.toUpperCase()}
+    </span>
+  );
 
-export const Mee6Chip = ({ premium }: { premium: boolean }) =>
-  premium ? <span className="chip pay">Paid on MEE6</span> : <span className="chip">Free on MEE6</span>;
+// The price as a headline ("Free") with the paid tiers listed under it.
+export function Price({ price, avoid, size = "l" }: { price: string; avoid?: boolean; size?: "l" | "m" }) {
+  const p = splitPrice(price);
+  return (
+    <div className={`price ${size}${p.free && !avoid ? " free" : ""}${avoid ? " avoid" : ""}`}>
+      <span className="price-main">{p.main}</span>
+      {p.details.length > 0 && <span className="price-more">{p.details.join(" · ")}</span>}
+    </div>
+  );
+}
 
 export function Crumbs({ items }: { items: { href?: string; label: string }[] }) {
   return (

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { JsonLd, Prose } from "@/components/bits";
+import { JsonLd, Logo, Price, Prose } from "@/components/bits";
 import FeatureList from "@/components/FeatureList";
 import Video from "@/components/Video";
 import { MORE, SECTIONS, SITE, data, featurePath, type SectionSlug } from "@/lib/data";
@@ -18,15 +18,15 @@ Its marketing aims at people who are new to running a Discord server, who come a
 This site lists bots that do the same jobs with fewer strings attached. If you use MEE6 and like it, that's your call. We just think running and moderating a server shouldn't need a monthly fee, and that you should know what the free plan leaves out before you commit.`;
 
 const groups = [
-  ...SECTIONS.map((s) => ({ key: s.slug, title: s.title, blurb: s.blurb, section: s.slug as SectionSlug | null })),
-  { key: "more", title: MORE.title, blurb: MORE.blurb, section: null },
+  ...SECTIONS.map((s) => ({ key: s.slug, title: s.title, section: s.slug as SectionSlug | null })),
+  { key: "more", title: MORE.title, section: null },
 ];
 
 // A few popular paywalled plugins, each with the first free alternative on its page.
 const swaps = ["leveling", "welcome-and-goodbye", "reaction-roles", "moderator", "ticketing", "temporary-channels"].flatMap((slug) => {
   const f = data.features.find((x) => x.slug === slug && x.mee6.premium);
   const e = f?.entries.find((x) => x.verdict !== "avoid" && /^free\b/i.test(x.price));
-  return f && e ? [{ f, alt: e.name }] : [];
+  return f && e ? [{ f, e }] : [];
 });
 
 export default function Home() {
@@ -44,7 +44,6 @@ export default function Home() {
       <section className="wrap hero">
         <div className="hero-grid">
         <div>
-        <p className="eyebrow">For Discord server owners</p>
         <h1>Alternatives to MEE6</h1>
         <p className="lede">
           MEE6 charges €12 a month for {premiumCount} of its {data.features.length} plugins. Here&apos;s what to use instead,
@@ -59,16 +58,14 @@ export default function Home() {
           <div className="stat"><b>{data.features.length}</b><span>MEE6 plugins covered</span></div>
         </div>
         </div>
-        <aside className="swap" aria-labelledby="swap-title">
-          <p id="swap-title" className="swap-title">Paid on MEE6, free elsewhere</p>
+        <aside className="swap" aria-label="Paid on MEE6, free elsewhere">
           <ul>
-            {swaps.map(({ f, alt }) => (
+            {swaps.map(({ f, e }) => (
               <li key={f.slug}>
                 <Link href={featurePath(f)} className="swap-row">
-                  <span className="swap-f">{f.title}</span>
-                  <span className="swap-was"><s>€12/mo</s></span>
-                  <span className="swap-alt">{alt}</span>
-                  <span className="chip free">Free</span>
+                  <Logo src={e.logo} name={e.name} size={36} />
+                  <span className="swap-f">{f.title}<span className="swap-alt">with {e.name}</span></span>
+                  <span className="cmp"><s aria-label="MEE6 charges €12 a month">€12/mo</s><b>Free</b></span>
                 </Link>
               </li>
             ))}
@@ -91,9 +88,10 @@ export default function Home() {
         <div className="picks">
           {data.allInOne.map((b) => (
             <Link key={b.slug} href={`/all-in-one-replacements/${b.slug}`} className="pick">
+              <Logo src={b.logo} name={b.name} size={56} />
               <h3>{b.name}</h3>
               <p>{b.tagline}</p>
-              <span className="chip" style={{ alignSelf: "start" }}>{b.price}</span>
+              <Price price={b.price} />
               <span className="more">Read the review</span>
             </Link>
           ))}
@@ -111,7 +109,6 @@ export default function Home() {
           {groups.map((g) => (
             <div className="group" key={g.key}>
               <h3>{g.title}</h3>
-              <p className="blurb">{g.blurb}</p>
               <FeatureList section={g.section} />
             </div>
           ))}

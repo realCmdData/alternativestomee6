@@ -27,13 +27,11 @@ export default function PluginIndex() {
         {SECTIONS.map((s) => (
           <div className="group" key={s.slug}>
             <h3><Link href={`/mee6-plugin-replacements/${s.slug}`} style={{ color: "inherit" }}>{s.title}</Link></h3>
-            <p className="blurb">{s.blurb}</p>
             <FeatureList section={s.slug} />
           </div>
         ))}
         <div className="group">
           <h3>{MORE.title}</h3>
-          <p className="blurb">{MORE.blurb}</p>
           <FeatureList section={null} />
         </div>
       </div>
