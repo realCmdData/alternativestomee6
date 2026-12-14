@@ -1,0 +1,632 @@
+{
+  "allInOne": [
+    {
+      "slug": "sapphire",
+      "name": "Sapphire",
+      "url": "https://sapph.xyz/",
+      "price": "Free · optional branding €5 to €15/mo",
+      "tagline": "The most configurable all-rounder here, if you're willing to learn it.",
+      "overview": "Sapphire was built in about a year and covers a lot of ground: manual and automatic moderation, social media notifications, join roles, reaction roles, custom commands and more.\n\nIts dashboard looks a little dated and takes some getting used to, but it exposes more settings than most competitors. Sapphire puts customization first, and that costs it some ease of use.",
+      "bestFor": "Sapphire takes time to learn. We recommend it to experienced Discord admins, or to anyone who wants to learn its more advanced features.",
+      "pricing": "Sapphire charges for custom branding instead of locking features. We think that's a good way to fund a bot without taking anything away from free users.\n\nThe catch is that the price goes up with server size, probably to make up for the free advertising an unbranded bot gets on a large server.",
+      "images": []
+    },
+    {
+      "slug": "dyno",
+      "name": "Dyno",
+      "url": "https://dyno.gg/",
+      "price": "Free · Premium from $5/mo",
+      "tagline": "The original general-purpose bot, and still a safe pick for most servers.",
+      "overview": "Dyno has been around longer than most bots on this list. A company bought it, but it still has the commands that server owners and moderators need day to day.\n\nIt's strongest at role management on larger servers, with a flexible custom commands editor and detailed purge commands for cleaning up channels. Premium has some limits, but most of them are reasonable for an average server or can be covered by another free bot.",
+      "bestFor": "Dyno suits almost any server and any level of admin experience. We wouldn't run a very large, very active server that leans heavily on moderation on it, because Dyno has historically had more downtime than its competitors.",
+      "pricing": "Dyno has two premium tiers. The first adds features like advanced automod (which mostly adds logging), starboard and Reddit feeds, all things another bot can do for free.\n\nThe second costs twice as much and sells customization the way MEE6 does: your own avatar, name and playing status. MEE6 calls this \"building your own Discord bot\".\n\nTier 1 is $5 a month ($50 a year). Tier 2 is $10 a month ($100 a year).",
+      "images": []
+    },
+    {
+      "slug": "atlas",
+      "name": "Atlas",
+      "url": "https://atlas.bot/",
+      "price": "Free · Prime €5/mo",
+      "tagline": "Looks like classic MEE6, with a far more capable automation system.",
+      "overview": "Atlas looks a lot like MEE6 on the surface but works differently underneath. It has plugins for custom command actions, server info, leveling, moderation, tickets and gatekeeping, among others. Its main advantage is a simple web dashboard modeled on the old MEE6 dashboard.\n\nAtlas has been around a long time and has a solid feature set. A few things are premium only, such as suggestion management and higher limits on custom actions, but those restrictions are rare and minor.",
+      "bestFor": "Atlas is very customizable, mostly thanks to Actions, which do the same job as Dyno's custom commands. Atlas presents them in a more programmer-oriented way, so beginners and people who don't write code may find them hard going.",
+      "pricing": "Atlas makes money by capping how much of a feature you can use and by locking a few features entirely. It's far less restrictive than MEE6, but it's the same model, and nothing stops it from tightening those limits the way MEE6 did.\n\nPrime is €5 a month.",
+      "images": []
+    }
+  ],
+  "features": [
+    {
+      "slug": "welcome-and-goodbye",
+      "title": "Welcome & Goodbye",
+      "section": "essentials",
+      "mee6": {
+        "premium": true,
+        "quote": "Automatically give new members a warm welcome on your server with a style message, image, and role.",
+        "note": "The newest MEE6 support article on this plugin is from August 2022."
+      },
+      "entries": [
+        {
+          "id": "probot",
+          "name": "ProBot",
+          "url": "https://probot.io/",
+          "price": "Free",
+          "body": "ProBot lets you customize nearly everything about welcome images: where they're sent, whether text goes with them, the background, the text style and the message itself.\n\nIf you enjoy fiddling with that kind of thing, it's close to a full image editor. Everything described here is free.",
+          "images": [
+            {
+              "src": "/showcase/probot-welcome-editor.png",
+              "alt": "ProBot's welcome image editor with avatar position and size controls"
+            }
+          ]
+        },
+        {
+          "id": "welcomer",
+          "name": "Welcomer",
+          "url": "https://www.welcomer.gg",
+          "price": "Free · custom background $6 once",
+          "body": "With a name like that, Welcomer should be good at this, and it is. It has a custom embed builder for welcome and goodbye messages and an image editor, though the editor is less detailed than ProBot's. It makes up for that with the sheer number of options.\n\nEither bot covers what 99% of people want from welcome and goodbye messages. A custom background on the welcome image is a one-time $6 purchase.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "reaction-roles",
+      "title": "Reaction Roles",
+      "section": "essentials",
+      "mee6": {
+        "premium": true,
+        "quote": "Let your members self-assign roles linked to permissions, notifications, or just for fun."
+      },
+      "entries": [
+        {
+          "id": "discord-onboarding",
+          "name": "Discord Onboarding",
+          "url": "",
+          "price": "Free, built into Discord",
+          "body": "Discord now does a version of reaction roles itself. You need to turn your server into a Community server, which is free and doesn't make it any more public. Then set up Onboarding until you reach Customization Questions, where members can pick their roles.\n\nIn some ways it beats a bot: members choose roles before they see the rest of the server, and they can't skip the step. It's free, unless Discord ever moves it behind Nitro.",
+          "images": []
+        },
+        {
+          "id": "maki",
+          "name": "Maki",
+          "url": "https://maki.gg/",
+          "price": "Free for 10 messages · €7/mo for 100",
+          "body": "If you need reaction roles the traditional way, Maki is a solid choice, and it does plenty besides. You can put reaction roles on up to 10 messages, with any roles you like.\n\nThe dashboard also lets you post a message yourself, copy its link and have Maki add reaction roles to it later. Premium raises the limit from 10 messages to 100 for €7 a month.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "moderator",
+      "title": "Moderator",
+      "section": "essentials",
+      "mee6": {
+        "premium": true,
+        "quote": "Set up filters for bad or disruptive behaviors and words and let MEE6 do the rest."
+      },
+      "entries": [
+        {
+          "id": "discord-automod",
+          "name": "Discord AutoMod",
+          "url": "",
+          "price": "Free, built into Discord",
+          "body": "Discord's own moderation tools have improved a lot in the last few years. Under Moderation in your server settings you'll find raid protection, CAPTCHA, DM and spam protection, a customizable AutoMod, and permission suggestions.\n\nDiscord owns the platform, so its tools are wired in more tightly than any bot's can be. AutoMod, for example, stops a flagged message from being sent at all instead of deleting it afterwards. If you haven't tried it, do, even if only as your first line of defense. It's free, unless Discord ever moves it behind Nitro.",
+          "images": []
+        },
+        {
+          "id": "sapphire",
+          "name": "Sapphire",
+          "url": "https://sapph.xyz/",
+          "price": "Free · optional branding",
+          "body": "We list Sapphire as an [all-in-one replacement](/all-in-one-replacements/sapphire) too, and moderation is one of its strongest areas. It can hook into your existing Discord AutoMod setup, which makes it a good second line of defense. It supports separate automod settings for different message types and channels, and has an experimental AI moderation feature.\n\nModerators get good tools for tracking who did what, managing cases and logs, and handling user reports.\n\nSapphire charges for custom branding instead of features, and the price rises with server size.",
+          "images": []
+        },
+        {
+          "id": "wick",
+          "name": "Wick",
+          "url": "https://wickbot.com/",
+          "price": "Free · Premium $5/mo · VIP $20/mo",
+          "body": "Wick is strong at automatic raid protection and moderation, though more of its features are premium only, and it lacks Sapphire's manual moderation tools.\n\nIts automod runs on a customizable heat system, it can hook into Discord's AutoMod, and it has more sophisticated protection against admin nukes and join spam. Our problem is that critical parts are premium: detecting member prunes in anti-nuke, the whole join raid feature (the most common kind of raid), and panic mode. Those gaps, plus a slightly unconventional dashboard, put it below Sapphire.\n\nPremium is $5 a month. VIP, at $20 a month, adds dedicated resources and custom branding, but it was sold out when we wrote this.",
+          "images": []
+        },
+        {
+          "id": "zeppelin",
+          "name": "Zeppelin",
+          "url": "https://zeppelin.gg",
+          "price": "Free · open source",
+          "body": "Zeppelin is an invite-only moderation bot and very different from the others here. To get it, your server needs 5,000+ members or to be verified or partnered. We list it because it's that good.\n\nIt was designed for large servers, so you configure it with a single YAML file instead of a dashboard. That's hard to learn, but it lets you tailor Zeppelin to almost any server. For a smaller server you can self-host it: the code is open source, which also matters if you care about privacy.\n\nZeppelin used to have an optional Patreon, which has since been discontinued.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "leveling",
+      "title": "Leveling",
+      "section": "essentials",
+      "mee6": {
+        "premium": true,
+        "quote": "Boost your engagement by making your members compete and earn rewards by being active."
+      },
+      "entries": [
+        {
+          "id": "lurkr",
+          "name": "Lurkr",
+          "url": "https://lurkr.gg/",
+          "price": "Free · $1/mo personal · $5/mo server",
+          "body": "Full disclosure: I, the editor of this site, co-own Lurkr. I've tried to keep this as unbiased as I can.\n\nLurkr aims to replace MEE6 leveling completely, with more customization, integrity and support. No Text To Speech [featured it back when it was called Pepe Manager](https://youtu.be/uEHGNx3idFM). You can import your server's MEE6 leaderboard and pick up where you left off. Multipliers let you change how fast people level per role, per channel or across the whole server. There's a full web dashboard and leaderboard, practically unlimited role rewards, and more automation on top.\n\nWith that much customization, no two Lurkr servers level the same way. And if you're not happy, your data isn't held hostage: you can export your whole leaderboard from the dashboard in one click.\n\nPersonal Premium is $1 a month and just supports the bot. Server Premium is $5 a month and raises many of the configuration limits.",
+          "images": [
+            {
+              "src": "/showcase/lurkr-rank-card.png",
+              "alt": "A customizable Lurkr rank card showing rank, level and XP progress"
+            }
+          ]
+        },
+        {
+          "id": "polaris",
+          "name": "Polaris",
+          "url": "https://gdcolon.com/polaris/",
+          "price": "Free",
+          "body": "Polaris is another good MEE6 replacement and shares most of its core features with Lurkr. That includes a configurable leveling curve: a formula that sets how much harder each level gets as members climb.\n\nCompared to Lurkr it's missing a few customization features, such as personalized rank cards, automatic level resets and an all-time leaderboard champion. That makes it a good fit for small and medium servers. Polaris is completely free.",
+          "images": [
+            {
+              "src": "/showcase/polaris-level-scaling.png",
+              "alt": "Polaris dashboard with the level scaling curve formula, XP table and graph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "automations",
+      "title": "Automations",
+      "section": "server-management",
+      "mee6": {
+        "premium": true,
+        "quote": "Choose your triggers and conditions for different actions and put your actions on autopilot.",
+        "note": "This plugin isn't in MEE6's support base at all."
+      },
+      "entries": [
+        {
+          "id": "atlas",
+          "name": "Atlas",
+          "url": "https://atlas.bot",
+          "price": "Free for 25 Actions · €5 for 100",
+          "body": "Atlas, which we also cover as an [all-in-one replacement](/all-in-one-replacements/atlas), works a lot like MEE6, but its best feature is Actions.\n\nActions let you automate a huge range of things in your server. Triggers include boosts, joins, leaves, reactions, messages and the classic keyword. You can even call Atlas's own API, which makes very complex Actions possible, potentially across several platforms.\n\nYou get 25 Actions for free, and €5 raises that to 100.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "custom-commands",
+      "title": "Custom Commands",
+      "section": "server-management",
+      "mee6": {
+        "premium": true,
+        "quote": "Automate tedious tasks or provide quick access to frequently used information using /commands.",
+        "note": "We're not sure why this is a separate plugin from Automations. Our guess is that it's one more premium feature to list."
+      },
+      "entries": [
+        {
+          "id": "atlas",
+          "name": "Atlas",
+          "url": "https://atlas.bot",
+          "price": "Free for 25 Actions · €5 for 100",
+          "body": "We covered Atlas under [Automations](/mee6-plugin-replacements/server-management/automations), and the same feature applies here. Atlas Actions combine automation and custom commands, so you get the same flexibility with a custom slash command as the trigger.\n\nYou get 25 Actions for free, and €5 raises that to 100.",
+          "images": []
+        },
+        {
+          "id": "custom-command-bot",
+          "name": "Custom Command Bot",
+          "url": "https://ccommandbot.com/",
+          "price": "Free with limits · $6 or $8/mo",
+          "body": "The name says it all, and the bot earns it. The dashboard looks like it's from the mid-2010s, but what it lacks in design it makes up for in function.\n\nYou can create slash commands, word commands and reaction commands with a lot of control, because commands are written in a programming-style syntax. The documentation is excellent and will get you through it.\n\nThe free version limits how many commands you can create and how often they can run. Premium is $6 a month, or $8 a month if you also want every member cached so the bot can look them up quickly.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "invite-tracker",
+      "title": "Invite Tracker",
+      "section": "server-management",
+      "mee6": {
+        "premium": true,
+        "quote": "Track how many people your members invite to your community and rank them in a leaderboard."
+      },
+      "entries": [
+        {
+          "id": "invite-management",
+          "name": "Invite Management (Invi Bot)",
+          "url": "https://invi-bot.xyz/",
+          "price": "Free · $2.50 to $25/mo",
+          "body": "A capable bot with a lot of flexibility for tracking, verifying and rewarding invites. It has no web dashboard, but given the feature set that's hard to complain about, and its website suggests one is on the way.\n\nThe premium tiers are fairly ordinary. Tier 1 ($2.50 a month) gives priority command and invite processing, which we don't think you'll miss. Tier 2 ($6 a month) and Tier 3 ($15 to $25 a month, depending on the number of servers) add more priority and customization, but nothing that restricts the bot's core features.",
+          "images": []
+        },
+        {
+          "id": "invite-tracker",
+          "name": "Invite Tracker",
+          "url": "https://invite-tracker.com/",
+          "price": "Free with limits",
+          "body": "Another bot named for what it does. It's the most popular alternative invite tracker, but a lot of its features are premium or locked. You can only exclude 5 users from tracking, which could already rule it out for a large server.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "ticketing",
+      "title": "Ticketing",
+      "section": "server-management",
+      "mee6": {
+        "premium": true,
+        "quote": "Streamline and organize the support process and allow users to submit support requests."
+      },
+      "entries": [
+        {
+          "id": "ticket-king",
+          "name": "Ticket King",
+          "url": "https://ticketking.xyz/",
+          "price": "Free · $5 to $10/mo",
+          "body": "A ticket bot keeps support requests organized and gives members a private way to report problems to moderators. Ticket King does this well. From its web dashboard you set up a ticket panel that members click to open a ticket.\n\nIt saves transcripts, lets moderators claim tickets so nobody doubles up, and lets you choose the category each ticket is created in, among much more.\n\nThe free plan allows up to 10 panels, enough for several separate systems, such as one for reports and one for suggestions. Premium gives you unlimited panels for $5 a month on servers up to 1,000 members, or $10 a month on larger ones.",
+          "images": []
+        },
+        {
+          "id": "helper-gg",
+          "name": "Helper.gg",
+          "url": "https://helper.gg/",
+          "price": "Free · $5/mo · $9/mo",
+          "body": "Helper.gg is a solid ticket bot with some features Ticket King lacks: ticket statistics for admins, a web overview of past and open tickets, and plenty of customization.\n\nSome useful automation is premium, though, such as closing a ticket automatically after a period without a reply, or when the user leaves the server.\n\nWe're also wary that Helper.gg is one of several planned bots from a company, Parent.gg. A company built to turn a profit could drift toward MEE6's practices later. For now it's a good bot.\n\nPremium is $5 a month for ticket automation and translation. Supreme, at $9 a month in total, adds full bot customization.",
+          "images": []
+        },
+        {
+          "id": "tickety",
+          "name": "Tickety",
+          "url": "https://tickety.top/",
+          "price": "Free · $6/mo, $45/yr or $70 lifetime",
+          "body": "Tickety is an easy ticket bot to live with. It can close tickets when the user leaves, lets staff claim tickets, supports several support roles per panel and a set category for each panel. You can manage it from an in-Discord editor or a simple dashboard.\n\nThe free plan has unlimited tickets and up to 25 panels, which is enough for most servers, plus free custom commands and autoresponders with role-specific access.\n\nPremium adds automatic closing after inactivity and full bot customization for $6 a month, $45 a year, or $70 once for lifetime access. Most servers won't need it.",
+          "images": []
+        },
+        {
+          "id": "ticket-tool",
+          "name": "Ticket Tool",
+          "url": "https://tickettool.xyz/",
+          "price": "Free · $8/mo or $66/yr",
+          "body": "Ticket Tool is one of the most dependable ticket bots around. Its web dashboard is easy to use and very customizable: you can create several ticket panels, manage permissions and choose which roles handle tickets.\n\nIt allows unlimited tickets, customizable autoresponders and detailed logging, including transcripts saved straight to your server. Premium adds advanced automation and extra customization for $8 a month or $66 a year.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "polls",
+      "title": "Polls",
+      "section": "utilities",
+      "mee6": {
+        "premium": true,
+        "quote": "Polls are one of the easiest ways of engaging your community and allowing them to impact the action."
+      },
+      "entries": [
+        {
+          "id": "dyno",
+          "name": "Dyno",
+          "url": "https://dyno.gg",
+          "price": "Free",
+          "body": "Dyno is one of our [all-in-one picks](/all-in-one-replacements/dyno), and of course it does polls. The feature is simple and gets the job done.\n\nRun /poll with a title and up to 10 options, and Dyno posts an embed in that channel with the reactions already added. Members vote by tapping a reaction. That's what 90% of people want from a poll, which is why it's first here.\n\nDyno has a $5 a month Premium, but polls are free.",
+          "images": []
+        },
+        {
+          "id": "easypoll",
+          "name": "EasyPoll",
+          "url": "https://easypoll.bot/",
+          "price": "Free",
+          "body": "EasyPoll is for admins who want more control over their polls. It has no dashboard, since it's still simple, but it allows up to 20 answers, anonymous polls, role restrictions on who can vote, a cap on how many options each person can pick, and more.\n\nIt's a good choice if you need those features, or if Dyno isn't already in your server. EasyPoll is completely free.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "embed-messages",
+      "title": "Embed Messages",
+      "section": "utilities",
+      "mee6": {
+        "premium": true,
+        "quote": "With our visual Embed editor, your announcements, rules, and other events will never go unnoticed again."
+      },
+      "entries": [
+        {
+          "id": "embed-generator",
+          "name": "Embed Generator",
+          "url": "https://message.style/",
+          "price": "Free · $5/mo",
+          "body": "A plain name for a bot that does exactly what you'd expect. Discord only lets bots send embeds, not regular accounts, but embeds are great for an FAQ channel, a role guide or a good-looking announcement.\n\nEmbed Generator's website previews your message live as you build and style it. You can send it through a webhook you've already set up in a channel or, if you've invited the bot, straight into a channel.\n\nYou can save up to 25 messages as templates, and Premium raises that to 100 for $5 a month. It also has a premium-only custom commands feature, but our [Custom Commands](/mee6-plugin-replacements/server-management/custom-commands) and [Automations](/mee6-plugin-replacements/server-management/automations) pages list free options.",
+          "images": [
+            {
+              "src": "/showcase/embed-generator-editor.png",
+              "alt": "Embed Generator's message editor with username, content and embed fields"
+            }
+          ]
+        },
+        {
+          "id": "atlas",
+          "name": "Atlas",
+          "url": "https://atlas.bot",
+          "price": "Free",
+          "body": "Atlas, another of our all-in-one picks, has an embed builder we like. Both bots build on the same Discord feature, but Atlas doesn't support components, the buttons you sometimes see under embeds.\n\nIf you don't need those, Atlas's builder is a solid choice: you can export embeds as JSON and reuse them in other Atlas features by linking to them. Atlas Premium is $5 a month, but the embed builder is free.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "audio-recording",
+      "title": "Recording",
+      "section": "utilities",
+      "mee6": {
+        "premium": false,
+        "note": "Free recordings are capped at 2 minutes, which might not even be enough to get your audio settings right. Anything longer costs €12 a month, so in practice this is a premium plugin too."
+      },
+      "entries": [
+        {
+          "id": "craig",
+          "name": "Craig",
+          "url": "https://craig.chat/",
+          "price": "Free · from $1/mo",
+          "body": "There isn't much competition among recording bots, probably because recording your desktop audio with [Audacity](https://www.audacityteam.org/) is easier. If you want a bot anyway, use Craig.\n\nCraig records up to 6 hours and keeps the file for 7 days, during which you can download it. It can record in several formats, including lossless ones.\n\nFor a bot with a near-monopoly, Premium is very reasonable. $1 a month keeps files for 14 days and can generate a video alongside the recording that lights up whoever is speaking, as if you were sitting in the voice channel. $5 a month raises the limit to 24 hours and adds some automation. $8 a month adds FLAC recording and nothing else.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "reminders",
+      "title": "Reminders",
+      "section": "utilities",
+      "mee6": {
+        "premium": false,
+        "note": "Every reminder feature is free. It's also the only MEE6 plugin that is completely free."
+      },
+      "entries": [
+        {
+          "id": "dyno",
+          "name": "Dyno",
+          "url": "https://dyno.gg",
+          "price": "Free",
+          "body": "Dyno covers this one too. Like its polls, reminders are basic: you set a time and a message. For 90% of people that's enough, whether it's checking a poll later, sending an important announcement or doing your daily tasks in an economy bot.\n\nDyno has a $5 a month Premium, but reminders are free.",
+          "images": []
+        },
+        {
+          "id": "dotnotify",
+          "name": "dotNotify",
+          "url": "",
+          "price": "Not recommended",
+          "verdict": "avoid",
+          "body": "We don't usually do this. While researching this page we found dotNotify, which looked like a good replacement for MEE6's (admittedly free) reminders.\n\nAs soon as we authorized it with Discord, it sent us an email titled \"[IMPORTANT INFO INSIDE]\" and signed us up to its mailing list without asking.\n\nA bot that only reminds you of things and schedules messages has no business asking for your email address.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "statistics-channel",
+      "title": "Statistics Channel",
+      "section": "utilities",
+      "mee6": {
+        "premium": true,
+        "quote": "Display your server's or social's statistics directly in the sidebar and stay on track."
+      },
+      "entries": [
+        {
+          "id": "statbot",
+          "name": "Statbot",
+          "url": "https://statbot.net/",
+          "price": "Free · Statdocks $3/mo",
+          "body": "Statbot is a full statistics bot that tracks a lot about your server, but here we're only looking at its statistics channels, which it calls Statdocks.\n\nSetting one up is easy thanks to well-designed menus and buttons, and you can show member stats, server stats and even time zones. Social media stats are premium only.\n\nPricing is a little unusual because you pick the upgrades you want. The Statdock upgrade alone is $3 a month, and the full package is an oddly specific $12.71 a month.",
+          "images": []
+        },
+        {
+          "id": "serverstats",
+          "name": "ServerStats",
+          "url": "https://serverstatsbot.com/",
+          "price": "Free · €2.50 to €5/mo",
+          "body": "ServerStats does what MEE6's statistics channels most likely do. It creates locked voice channels (the only channel type that allows spaces and capital letters) and uses their names to show stats to the whole server.\n\nIt only counts things about your own server. Counters for outside platforms, like your YouTube subscriber count, need Premium. If server stats are all you want, it's a good choice. Premium is €2.50 to €5 a month, depending on how many channels you need.",
+          "images": [
+            {
+              "src": "/showcase/serverstats-channels.png",
+              "alt": "ServerStats counter channels showing members, bots, online and donators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "temporary-channels",
+      "title": "Temporary Channels",
+      "section": "utilities",
+      "mee6": {
+        "premium": true,
+        "quote": "Create temporary voice channels that are automatically deleted after a certain amount of time."
+      },
+      "entries": [
+        {
+          "id": "empymanager",
+          "name": "EmpyManager",
+          "url": "https://empymanager.com",
+          "price": "Free · €3.50/mo · €7/mo",
+          "body": "EmpyManager has an odd name, but it's a well-designed temporary voice channel bot. Setup takes one command, and members control their channel with commands and buttons, much like TempVoice.\n\nThe dashboard is basic. Its settings are nice to have, but there aren't enough of them to need a dashboard in the first place.\n\nThe free tier is generous, with 2 creator channels from the start. Premium adds extras like self-roles, which probably aren't why you invited it. Premium is €3.50 a month and Premium+ is €7.",
+          "images": []
+        },
+        {
+          "id": "tempvoice",
+          "name": "TempVoice",
+          "url": "https://tempvoice.xyz/",
+          "price": "Free · from €3/mo",
+          "body": "TempVoice is a popular choice for temporary voice channels, and for good reason. It's very simple to set up and works well: join a designated creator channel, and the bot makes a new voice channel, moves you into it and posts a control panel full of buttons.\n\nFrom the dashboard you decide how much control members get over their channels, from renaming them and setting a user limit to handing ownership to someone else and blocking people.\n\nPremium is reasonable too, adding more creator channels, full bot branding and flexibility over how many servers you cover. It's €3 a month without custom branding, €5 with it, and up to €9 a month to cover 2 more servers.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "audit-logging",
+      "title": "Audit Logging",
+      "section": null,
+      "mee6": {
+        "premium": false
+      },
+      "entries": [
+        {
+          "id": "logger",
+          "name": "Logger",
+          "url": "https://logger.bot/",
+          "price": "Free",
+          "body": "One command sets Logger up to record everything Discord's API lets it see about your server.\n\nThat covers channels, roles and emojis being created, edited or deleted; bans and unbans; members joining, leaving or being kicked; bots being added; roles given or removed; permission changes on roles and channels; server settings like name, region and moderation level; edited, deleted and bulk-deleted messages; nickname changes; and voice activity, including joins, leaves, mutes and deafens.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "birthdays",
+      "title": "Birthdays",
+      "section": null,
+      "mee6": {
+        "premium": false
+      },
+      "entries": [
+        {
+          "id": "birthday-bot",
+          "name": "Birthday Bot",
+          "url": "https://top.gg/bot/656621136808902656",
+          "price": "Free",
+          "body": "A simple, fun addition to a friend group or community server. You can fully customize the birthday announcement, members set their own time zone, birthdays can be shared across servers, and you choose whose birthdays get announced (by role) and in which channel.\n\nThe free version even lets you write up to 10 different messages that rotate at random.",
+          "images": [
+            {
+              "src": "/showcase/birthday-bot.png",
+              "alt": "A Birthday Bot announcement message in Discord"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "economy",
+      "title": "Economy",
+      "section": null,
+      "mee6": {
+        "premium": false,
+        "note": "The main thing MEE6 charges for here is letting admins add and remove money from members."
+      },
+      "entries": [
+        {
+          "id": "unbelievaboat",
+          "name": "UnbelievaBoat",
+          "url": "https://unbelievaboat.com/",
+          "price": "Free",
+          "body": "UnbelievaBoat gives you a fully customizable economy for free, including the ability to add and remove money from members as an admin.\n\nThere are many ways to earn money, and you can customize the messages the bot sends when a job succeeds or fails. Seven familiar games add more ways to earn. The system is easy to understand and configurable enough that no two servers' economies feel the same.",
+          "images": [
+            {
+              "src": "/showcase/unbelievaboat.png",
+              "alt": "UnbelievaBoat economy dashboard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "music-queue",
+      "title": "Music",
+      "section": null,
+      "mee6": {
+        "premium": false
+      },
+      "entries": [
+        {
+          "id": "jockie-music",
+          "name": "Jockie Music",
+          "url": "https://www.jockiemusic.com/",
+          "price": "Free",
+          "body": "Jockie Music covers almost everything you'd want from a music bot. The commands and setup take some learning, and the amount of customization borders on excessive, but the documentation on its website is thorough and easy to follow. With a bit of reading you can make it behave exactly how you want.\n\nJockie was originally built as several bots working as one: a single set of commands for 4 or more bots, so you don't need a different prefix for each music bot across your channels.",
+          "images": []
+        },
+        {
+          "id": "green-bot",
+          "name": "Green-bot",
+          "url": "https://green-bot.app/",
+          "price": "Free · Premium for extras",
+          "body": "Green-bot is newer, but it's surprisingly easy to use, with slash commands and an intuitive web dashboard that lets you play music with friends much like Spotify.\n\nThe dashboard doesn't look quite finished, though, and several features are premium, including autoplay, track announcements and 24/7 music.",
+          "images": []
+        },
+        {
+          "id": "chip-bot",
+          "name": "Chip Bot",
+          "url": "https://chipbot.gg/home",
+          "price": "Free",
+          "body": "Chip Bot has been a free music bot for a long time and packs a lot of commands into one package. It doesn't try new things the way Green-bot and Jockie Music do, but it covers the basics well, including audio filters, 24/7 playback, autoplay and configuration.",
+          "images": []
+        }
+      ]
+    },
+    {
+      "slug": "music-quiz",
+      "title": "Music Quiz",
+      "section": null,
+      "mee6": {
+        "premium": false
+      },
+      "entries": [
+        {
+          "id": "jockie-music",
+          "name": "Jockie Music",
+          "url": "https://www.jockiemusic.com/commands?category=game",
+          "price": "Free",
+          "body": "Besides being a good music bot with a huge feature list, Jockie Music has a Guess the Song game, and quizzes are free.\n\nYou can exclude genres or limit the quiz to specific ones, pick the era you know best, or give it a Spotify playlist and let the bot work out the style. You also set how many correct guesses win and how many songs a round has.",
+          "images": []
+        },
+        {
+          "id": "kpop-music-quiz",
+          "name": "K-pop Music Quiz",
+          "url": "https://top.gg/bot/508759831755096074",
+          "price": "Free",
+          "body": "It only plays K-pop, but in some important ways it beats MEE6's music quiz. Join a voice channel and run the start command to play.\n\nThere are two modes, team and elimination, and in elimination you can set how long the remaining players have to answer. An XP system rewards good players, with special XP modifiers and more. Genre aside, it's far more customizable than MEE6's version.",
+          "images": [
+            {
+              "src": "/showcase/kpop-music-quiz.png",
+              "alt": "K-pop Music Quiz game in a Discord channel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "social-media-notifications",
+      "title": "Social Media Notifications",
+      "section": null,
+      "mee6": {
+        "premium": true,
+        "note": "MEE6 removed notifications from its free plan entirely, even though they were only ever RSS feeds."
+      },
+      "entries": [
+        {
+          "id": "monitorss",
+          "name": "MonitoRSS",
+          "url": "https://monitorss.xyz/",
+          "price": "Free",
+          "body": "MonitoRSS is a free RSS bot with a customizable web dashboard. Look up the RSS link for whatever you follow, and the bot posts to your server within 5 minutes of something new going up.\n\nNew YouTube videos, Twitch streams, Reddit posts, tweets: if it's on the internet and popular enough, there's probably an RSS feed for it somewhere. Don't pay for a feature as old as the internet.",
+          "images": [
+            {
+              "src": "/showcase/monitorss.png",
+              "alt": "MonitoRSS feed notification posted in a Discord channel"
+            }
+          ]
+        },
+        {
+          "id": "pingcord",
+          "name": "Pingcord",
+          "url": "https://pingcord.xyz/",
+          "price": "Free",
+          "body": "Pingcord does a similar job to MonitoRSS but sets the feeds up for you. It supports TikTok, Instagram, YouTube, Twitch, Reddit, Facebook and Twitter.\n\nSpotify notifications are premium, though, and custom RSS feeds, where MonitoRSS shines, are still listed as coming soon. If you just want to be pinged and don't mind how it looks, it's easy to use.",
+          "images": []
+        },
+        {
+          "id": "sapphire",
+          "name": "Sapphire",
+          "url": "https://sapph.xyz/",
+          "price": "Free · optional branding",
+          "body": "Along with everything else it does, [Sapphire](/all-in-one-replacements/sapphire) can post notifications for YouTube, Twitch and TikTok. It's free unless you want custom branding.",
+          "images": []
+        }
+      ]
+    }
+  ]
+}
