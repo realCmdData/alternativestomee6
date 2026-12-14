@@ -59,7 +59,6 @@
   --pay: oklch(0.55 0.2 27);
   --free: oklch(0.52 0.14 150);
   --radius: 0.75rem;
-  --grain: url(/dither/grain-light.png);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -84,7 +83,6 @@
     --ring: oklch(0.556 0 0);
     --pay: oklch(0.7 0.18 25);
     --free: oklch(0.78 0.17 150);
-    --grain: url(/dither/grain-dark.png);
   }
 }
 
@@ -98,17 +96,6 @@
   }
   body {
     @apply relative bg-background text-foreground;
-  }
-  /* Atkinson-dithered spotlight behind the top of every page. A static image drawn once, no effects running. */
-  body::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 840px;
-    z-index: -1;
-    pointer-events: none;
-    background: var(--grain) top center / 1600px 840px no-repeat;
-    image-rendering: pixelated;
   }
   h1, h2, h3 {
     @apply font-heading text-balance;

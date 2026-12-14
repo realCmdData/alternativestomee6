@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { ButtonLink, JsonLd } from "@/components/bits";
 import MobileNav from "@/components/MobileNav";
+import SpaceBackground from "@/components/SpaceBackground";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SITE } from "@/lib/data";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="flex min-h-svh flex-col">
+        <SpaceBackground />
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -74,8 +76,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <header className="sticky top-0 z-40 border-b bg-background/95 supports-[backdrop-filter]:bg-background/80 supports-[backdrop-filter]:backdrop-blur-md">
           <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-6 px-5">
-            <Link href="/" className="font-semibold tracking-tight whitespace-nowrap">
-              Alternatives to <span className="text-pay">MEE6</span>
+            <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icon-192.png" alt="" width={28} height={28} className="size-7 rounded-[22%] ring-1 ring-foreground/10" />
+              Alternatives to MEE6
             </Link>
             <nav aria-label="Main" className="ml-auto hidden items-center gap-1 md:flex">
               {links.map((l) => (
