@@ -53,18 +53,23 @@ export default function SpaceBackground() {
     let star = 0, bright = 0, red = 0;
     const setColors = () => {
       [star, bright, red] = dark.matches
-        ? [rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.75), rgba(229, 72, 77, 0.4)]
-        : [rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.5), rgba(220, 38, 38, 0.3)];
+        ? [rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.75), rgba(235, 72, 77, 0.55)]
+        : [rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.5), rgba(220, 38, 38, 0.4)];
     };
 
-    let w = 0, h = 0, cx = 0, cy = 0, R = 0;
+    let w = 0, h = 0, cx = 0, cy = 0, R = 0, k = 1;
     let img: ImageData, buf: Uint32Array, stars: Star[] = [], parts: Part[] | null = null;
     // The sign is worked out once per size into byte arrays: ring and slash values (0–255), and
     // how far along each one's draw-in animation a pixel sits (0–255). Frames only look these up.
     let ext = 0, bw = 0, vR: Uint8Array, vS: Uint8Array, aR: Uint8Array, aS: Uint8Array;
     const size = () => {
-      w = wrap.clientWidth; h = wrap.clientHeight;
+      // One dot = a whole number of device pixels, so the grid stays crisp at 125% or 150% scaling
+      // instead of being resampled into blur and moiré.
+      const dpr = devicePixelRatio || 1, cell = Math.max(1, Math.round(dpr));
+      k = dpr / cell; // dots per CSS pixel, to keep speeds the same on every screen
+      w = Math.ceil((wrap.clientWidth * dpr) / cell); h = Math.ceil((wrap.clientHeight * dpr) / cell);
       el.width = w; el.height = h;
+      el.style.width = `${(w * cell) / dpr}px`; el.style.height = `${(h * cell) / dpr}px`;
       cx = w / 2; cy = h * 0.42; R = Math.min(w * 0.36, h * 0.34);
       img = ctx.createImageData(w, h);
       ext = Math.ceil(R * 1.2); bw = 2 * ext;
@@ -79,7 +84,7 @@ export default function SpaceBackground() {
         }
       buf = new Uint32Array(img.data.buffer);
       const r = rng(7);
-      stars = Array.from({ length: Math.round((w * h) / 900) }, () => ({ x: r() * w, y: r() * h, z: 0.2 + r() * 0.8, ph: r() * 7, sp: 0.6 + r() * 2.2, br: r() < 0.28, th: r() * 0.85, big: r() < 0.08 }));
+      stars = Array.from({ length: Math.round((w * h) / (900 * k * k)) }, () => ({ x: r() * w, y: r() * h, z: 0.2 + r() * 0.8, ph: r() * 7, sp: 0.6 + r() * 2.2, br: r() < 0.28, th: r() * 0.85, big: r() < 0.12 }));
       parts = null;
     };
 
@@ -108,7 +113,7 @@ export default function SpaceBackground() {
       for (let y = Math.max(0, (cy - R) | 0); y < Math.min(h, cy + R); y += 2)
         for (let x = Math.max(0, (cx - R) | 0); x < Math.min(w, cx + R); x += 2)
           if (shapeVal((x + 0.5 - cx) / R, (y + 0.5 - cy) / R, true, true) >= FILL) cand.push(x, y);
-      const step = Math.max(1, Math.ceil(cand.length / 2 / 2600));
+      const step = Math.max(1, Math.ceil(cand.length / 2 / 3200));
       parts = [];
       for (let k = 0; k < cand.length; k += 2 * step) {
         const x = cand[k], y = cand[k + 1], dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1, sp = (0.2 + r() * 1.1) * R;
@@ -128,14 +133,20 @@ export default function SpaceBackground() {
         if (fade > 0)
           for (const s of stars) {
             if (fade * (0.72 + 0.28 * Math.sin(t * s.sp + s.ph)) < s.th) continue;
-            const x = (((s.x + t * s.z * 1.5) % w) + w) % w;
+            const x = (((s.x + t * s.z * 1.5 * k) % w) + w) % w;
             put(x, s.y, s.br ? bright : star);
             if (s.big && fade > 0.6) { put(x + 1, s.y, star); put(x - 1, s.y, star); put(x, s.y + 1, star); put(x, s.y - 1, star); }
           }
+        // Fast particles leave a short trail back to where they were 1/30 s ago, so the burst reads
+        // as motion instead of strobing dots. The trail shrinks to nothing as they slow down.
+        const back = Math.exp(-1.1 * e) * (1 - Math.exp(1.1 / 30)) / 1.1;
         for (const p of parts!) {
-          const x = p.x + p.vx * f + e * 0.9, y = p.y + p.vy * f;
-          if (p.c > mix) { put(x, y, red); put(x + 1, y, red); put(x, y + 1, red); put(x + 1, y + 1, red); }
-          else if (0.72 + 0.28 * Math.sin(t * p.sp + p.ph) > p.th) put(x, y, p.br ? bright : star);
+          const drift = e * 0.9 * k, x = p.x + p.vx * f + drift, y = p.y + p.vy * f;
+          if (p.c > mix) {
+            const tx = p.vx * back, ty = p.vy * back, n = Math.min(24, Math.hypot(tx, ty) | 0);
+            for (let i = 1; i <= n; i++) put(x + (tx * i) / n, y + (ty * i) / n, red);
+            put(x, y, red); put(x + 1, y, red); put(x, y + 1, red); put(x + 1, y + 1, red);
+          } else if (0.72 + 0.28 * Math.sin(t * p.sp + p.ph) > p.th) put(x, y, p.br ? bright : star);
         }
       }
       ctx.putImageData(img, 0, 0);
@@ -148,7 +159,8 @@ export default function SpaceBackground() {
     const loop = (ts: number) => {
       raf = requestAnimationFrame(loop);
       const t = (ts - start) / 1000;
-      if (ts - last < 1000 / (t > SETTLED ? 10 : 30)) return;
+      // Full frame rate while things move fast; once only stars twinkle, 10 fps is plenty.
+      if (t > SETTLED && ts - last < 100) return;
       last = ts;
       draw(t);
     };
@@ -181,7 +193,7 @@ export default function SpaceBackground() {
 
   return (
     <div ref={box} aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh overflow-hidden">
-      <canvas ref={canvas} className="block" />
+      <canvas ref={canvas} className="block [image-rendering:pixelated]" />
     </div>
   );
 }
