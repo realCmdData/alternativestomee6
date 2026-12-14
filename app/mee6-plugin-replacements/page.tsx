@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Crumbs } from "@/components/bits";
+import { Crumbs, PageHead } from "@/components/bits";
+import Cta from "@/components/Cta";
 import FeatureList from "@/components/FeatureList";
-import { MORE, SECTIONS, data } from "@/lib/data";
+import { MORE, SECTIONS, data, type SectionSlug } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "MEE6 plugin replacements, feature by feature",
@@ -14,27 +15,25 @@ export const metadata: Metadata = {
 export default function PluginIndex() {
   const premium = data.features.filter((f) => f.mee6.premium).length;
   return (
-    <div className="wrap">
-      <Crumbs items={[{ href: "/", label: "Home" }, { label: "By feature" }]} />
-      <header className="page-head">
-        <h1>MEE6 plugin replacements</h1>
-        <p className="lede">
-          Bots that replace one MEE6 plugin each, sometimes several per plugin. {premium} of these {data.features.length} plugins
-          are Premium only on MEE6.
-        </p>
-      </header>
-      <div className="groups" style={{ paddingBottom: 40 }}>
-        {SECTIONS.map((s) => (
-          <div className="group" key={s.slug}>
-            <h3><Link href={`/mee6-plugin-replacements/${s.slug}`} style={{ color: "inherit" }}>{s.title}</Link></h3>
-            <FeatureList section={s.slug} />
-          </div>
-        ))}
-        <div className="group">
-          <h3>{MORE.title}</h3>
-          <FeatureList section={null} />
+    <>
+      <div className="mx-auto w-full max-w-5xl px-5">
+        <Crumbs path="/mee6-plugin-replacements" items={[{ href: "/", label: "Home" }, { label: "By feature" }]} />
+        <PageHead title="MEE6 plugin replacements">
+          Bots that replace one MEE6 plugin each, sometimes several per plugin. {premium} of these {data.features.length} plugins are
+          Premium only on MEE6.
+        </PageHead>
+        <div className="grid gap-12">
+          {[...SECTIONS.map((s) => ({ key: s.slug, title: s.title, href: `/mee6-plugin-replacements/${s.slug}`, section: s.slug as SectionSlug | null })), { key: "more", title: MORE.title, href: "", section: null }].map((g) => (
+            <div key={g.key}>
+              <h2 className="mb-4 text-xl font-semibold tracking-tight">
+                {g.href ? <Link href={g.href} className="hover:underline hover:underline-offset-4">{g.title}</Link> : g.title}
+              </h2>
+              <FeatureList section={g.section} />
+            </div>
+          ))}
         </div>
       </div>
-    </div>
+      <Cta />
+    </>
   );
 }

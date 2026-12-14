@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Crumbs } from "@/components/bits";
+import { Crumbs, PageHead } from "@/components/bits";
 import { data } from "@/lib/data";
 import SuggestForm from "./SuggestForm";
 
@@ -18,12 +18,9 @@ const options = [
 export default async function Suggest({ searchParams }: { searchParams: Promise<{ feature?: string }> }) {
   const { feature } = await searchParams;
   return (
-    <div className="narrow" style={{ maxWidth: 620 }}>
-      <Crumbs items={[{ href: "/", label: "Home" }, { label: "Suggest a bot" }]} />
-      <header className="page-head">
-        <h1>Suggest a bot</h1>
-        <p className="lede">Found something that does a MEE6 job for free or for less? Tell us about it.</p>
-      </header>
+    <div className="mx-auto w-full max-w-xl px-5 pb-16">
+      <Crumbs path="/suggest" items={[{ href: "/", label: "Home" }, { label: "Suggest a bot" }]} />
+      <PageHead title="Suggest a bot">Found something that does a MEE6 job for free or for less? Tell us about it.</PageHead>
       <SuggestForm
         options={options}
         preset={options.some((o) => o.value === feature) ? feature : undefined}

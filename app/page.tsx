@@ -1,8 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { JsonLd, Logo, Price, Prose } from "@/components/bits";
-import FeatureList from "@/components/FeatureList";
+import { ArrowRightIcon } from "lucide-react";
+import { ButtonLink, JsonLd, Logo, Price, Prose } from "@/components/bits";
+import Cta from "@/components/Cta";
+import FeatureList, { Cmp } from "@/components/FeatureList";
 import Video from "@/components/Video";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { MORE, SECTIONS, SITE, data, featurePath, type SectionSlug } from "@/lib/data";
 
 const premiumCount = data.features.filter((f) => f.mee6.premium).length;
@@ -41,105 +45,115 @@ export default function Home() {
           description: "Free and fairer alternatives to MEE6 for Discord servers, organized by feature.",
         }}
       />
-      <section className="wrap hero">
-        <div className="hero-grid">
-        <div>
-        <h1>Alternatives to MEE6</h1>
-        <p className="lede">
-          MEE6 charges €12 a month for {premiumCount} of its {data.features.length} plugins. Here&apos;s what to use instead,
-          and most of it is free.
-        </p>
-        <div className="hero-actions">
-          <a className="btn" href="#features">Find a replacement</a>
-          <a className="btn secondary" href={SITE.discord}>Ask on Discord</a>
+      <section className="mx-auto w-full max-w-5xl px-5 pt-16 sm:pt-24">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <h1 className="text-5xl leading-[1.02] font-bold tracking-tight sm:text-6xl">Alternatives to MEE6</h1>
+            <p className="mt-5 max-w-[34ch] text-xl text-muted-foreground">
+              MEE6 charges €12 a month for {premiumCount} of its {data.features.length} plugins. Here&apos;s what to use
+              instead, and most of it is free.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="#features" size="lg" className="h-11 px-5 text-base">Find a replacement</ButtonLink>
+              <ButtonLink href={SITE.discord} variant="outline" size="lg" className="h-11 px-5 text-base">Ask on Discord</ButtonLink>
+            </div>
+            <dl className="mt-10 flex gap-10">
+              {[
+                [botCount, "bots reviewed"],
+                [data.features.length, "MEE6 plugins covered"],
+              ].map(([n, label]) => (
+                <div key={label} className="flex flex-col-reverse">
+                  <dt className="text-sm text-muted-foreground">{label}</dt>
+                  <dd className="text-3xl font-bold tracking-tight">{n}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <Card aria-label="Paid on MEE6, free elsewhere" className="py-2 shadow-xl shadow-black/5">
+            <ItemGroup className="gap-0 px-2">
+              {swaps.map(({ f, e }) => (
+                <Item key={f.slug} render={<Link href={featurePath(f)} />} className="px-3">
+                  <ItemMedia>
+                    <Logo src={e.logo} name={e.name} size={36} />
+                  </ItemMedia>
+                  <ItemContent className="min-w-0">
+                    <ItemTitle>{f.title}</ItemTitle>
+                    <ItemDescription>with {e.name}</ItemDescription>
+                  </ItemContent>
+                  <Cmp premium free />
+                </Item>
+              ))}
+            </ItemGroup>
+          </Card>
         </div>
-        <div className="stat-row">
-          <div className="stat"><b>{botCount}</b><span>bots reviewed</span></div>
-          <div className="stat"><b>{data.features.length}</b><span>MEE6 plugins covered</span></div>
-        </div>
-        </div>
-        <aside className="swap" aria-label="Paid on MEE6, free elsewhere">
-          <ul>
-            {swaps.map(({ f, e }) => (
-              <li key={f.slug}>
-                <Link href={featurePath(f)} className="swap-row">
-                  <Logo src={e.logo} name={e.name} size={36} />
-                  <span className="swap-f">{f.title}<span className="swap-alt">with {e.name}</span></span>
-                  <span className="cmp"><s aria-label="MEE6 charges €12 a month">€12/mo</s><b>Free</b></span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </aside>
-        </div>
-        <div className="cover">
-          <Image src="/cover.png" alt="" width={1920} height={240} priority sizes="(max-width: 1160px) 100vw, 1120px" />
+        <div className="mt-16 overflow-hidden rounded-2xl ring-1 ring-foreground/10">
+          <Image src="/cover.png" alt="" width={1920} height={240} priority sizes="(max-width: 1040px) 100vw, 1000px" className="h-auto w-full" />
         </div>
       </section>
 
-      <section className="wrap section" aria-labelledby="aio">
-        <div className="section-head">
+      <section className="mx-auto w-full max-w-5xl px-5 pt-24" aria-labelledby="aio">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="aio">Replace MEE6 in one go</h2>
-            <p>These bots cover most of what MEE6 does. For most servers, any of them is a drop-in replacement.</p>
+            <h2 id="aio" className="text-3xl font-bold tracking-tight sm:text-4xl">Replace MEE6 in one go</h2>
+            <p className="mt-3 max-w-[52ch] text-lg text-muted-foreground">
+              These bots cover most of what MEE6 does. For most servers, any of them is a drop-in replacement.
+            </p>
           </div>
-          <Link href="/all-in-one-replacements">Compare all three</Link>
+          <ButtonLink href="/all-in-one-replacements" variant="link" className="px-0 text-base">
+            Compare all three <ArrowRightIcon data-icon="inline-end" />
+          </ButtonLink>
         </div>
-        <div className="picks">
+        <div className="grid gap-4 md:grid-cols-3">
           {data.allInOne.map((b) => (
-            <Link key={b.slug} href={`/all-in-one-replacements/${b.slug}`} className="pick">
-              <Logo src={b.logo} name={b.name} size={56} />
-              <h3>{b.name}</h3>
-              <p>{b.tagline}</p>
-              <Price price={b.price} />
-              <span className="more">Read the review</span>
+            <Link key={b.slug} href={`/all-in-one-replacements/${b.slug}`} className="group/pick rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+              <Card className="h-full gap-5 transition-colors group-hover/pick:bg-muted/40">
+                <CardHeader className="gap-3">
+                  <Logo src={b.logo} name={b.name} size={56} />
+                  <CardTitle className="mt-2 text-xl font-semibold tracking-tight">{b.name}</CardTitle>
+                  <CardDescription className="text-base">{b.tagline}</CardDescription>
+                </CardHeader>
+                <CardContent className="mt-auto [&_[data-slot=price-more]]:min-h-[2lh]">
+                  <Price price={b.price} />
+                </CardContent>
+                <CardFooter className="justify-between text-sm font-medium">
+                  Read the review
+                  <ArrowRightIcon className="size-4 transition-transform group-hover/pick:translate-x-0.5" aria-hidden="true" />
+                </CardFooter>
+              </Card>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="wrap section" id="features" aria-labelledby="by-feature" style={{ paddingTop: 0 }}>
-        <div className="section-head">
-          <div>
-            <h2 id="by-feature">Or replace one plugin at a time</h2>
-            <p>Pick the MEE6 feature you need. Each page compares the bots that do it, with prices.</p>
-          </div>
-        </div>
-        <div className="groups">
+      <section className="mx-auto w-full max-w-5xl scroll-mt-20 px-5 pt-24" id="features" aria-labelledby="by-feature">
+        <h2 id="by-feature" className="text-3xl font-bold tracking-tight sm:text-4xl">Or replace one plugin at a time</h2>
+        <p className="mt-3 max-w-[52ch] text-lg text-muted-foreground">
+          Pick the MEE6 feature you need. Each page compares the bots that do it, with prices.
+        </p>
+        <div className="mt-10 grid gap-12">
           {groups.map((g) => (
-            <div className="group" key={g.key}>
-              <h3>{g.title}</h3>
+            <div key={g.key}>
+              <h3 className="mb-4 text-xl font-semibold tracking-tight">{g.title}</h3>
               <FeatureList section={g.section} />
             </div>
           ))}
         </div>
       </section>
 
-      <section className="wrap section why" aria-labelledby="goal" style={{ paddingTop: 0 }}>
+      <section className="mx-auto grid w-full max-w-5xl items-start gap-10 px-5 pt-24 md:grid-cols-2" aria-labelledby="goal">
         <div>
-          <h2 id="goal" style={{ marginBottom: 24 }}>Why this site exists</h2>
-          <Prose md={goal} />
+          <h2 id="goal" className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">Why this site exists</h2>
+          <Prose md={goal} className="text-lg text-muted-foreground" />
         </div>
         <div>
           <Video id="FAsGoexR_AA" title="MEE6 is Evil, by No Text To Speech" thumb="/video-thumb.jpg" />
-          <p className="video-cap">
+          <p className="mt-3 text-sm text-muted-foreground">
             Prefer watching? No Text To Speech made a video on MEE6&apos;s pricing that will probably put you off the bot for good.
           </p>
         </div>
       </section>
 
-      <section className="wrap section cta-band" style={{ paddingTop: 0 }}>
-        <div className="cta">
-          <h3>Get help moving over</h3>
-          <p>Join our Discord for help switching, advice on which bot fits your server, or more recommendations for a specific job.</p>
-          <a className="btn" href={SITE.discord}>Join the Discord</a>
-        </div>
-        <div className="cta">
-          <h3>Know a bot we missed?</h3>
-          <p>Send it in and we&apos;ll take a look. Good suggestions end up on the list.</p>
-          <Link className="btn secondary" href="/suggest">Suggest a bot</Link>
-        </div>
-      </section>
+      <Cta />
     </>
   );
 }

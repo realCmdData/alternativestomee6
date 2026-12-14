@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Crumbs } from "@/components/bits";
-import { SITE } from "@/lib/data";
+import { Fragment } from "react";
+import { ExternalLinkIcon } from "lucide-react";
+import { Crumbs, PageHead } from "@/components/bits";
+import Cta from "@/components/Cta";
+import { Badge } from "@/components/ui/badge";
+import { Item, ItemActions, ItemContent, ItemGroup, ItemSeparator, ItemTitle } from "@/components/ui/item";
 
 export const metadata: Metadata = {
   title: "Moving off MEE6: export your levels and switch bots",
@@ -16,39 +20,40 @@ const libs = [
 
 export default function Resources() {
   return (
-    <div className="narrow">
-      <Crumbs items={[{ href: "/", label: "Home" }, { label: "Moving over" }]} />
-      <header className="page-head">
-        <h1>Moving off MEE6</h1>
-        <p className="lede">The hardest part of switching is usually your members&apos; levels. Here&apos;s how to take them with you.</p>
-      </header>
-
-      <section className="entry">
-        <h2 style={{ fontSize: "1.5rem", marginBottom: 12 }}>Export your leveling data</h2>
-        <p>These libraries read your server&apos;s levels from MEE6&apos;s leveling API, so you can move them to another bot.</p>
-        <ul className="list" style={{ marginTop: 20 }}>
-          {libs.map((l) => (
-            <li key={l.name}>
-              <a className="row" href={l.url} target="_blank" rel="noopener" style={{ gridTemplateColumns: "1fr auto" }}>
-                <span className="t">{l.name}</span>
-                <span className="chip">{l.lang}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p style={{ marginTop: 20 }}>
-          Some leveling bots can import a MEE6 leaderboard for you. See the{" "}
-          <Link href="/mee6-plugin-replacements/essentials/leveling">leveling alternatives</Link>.
-        </p>
-      </section>
-
-      <section className="entry">
-        <h2 style={{ fontSize: "1.5rem", marginBottom: 12 }}>Ask for help</h2>
-        <p>
-          Our Discord server is the place to ask about switching, which bot fits your server, or what to use for a specific job.
-        </p>
-        <a className="btn" href={SITE.discord} style={{ marginTop: 8 }}>Join the Discord</a>
-      </section>
-    </div>
+    <>
+      <div className="mx-auto w-full max-w-3xl px-5">
+        <Crumbs path="/resources-and-help-for-transitioning" items={[{ href: "/", label: "Home" }, { label: "Moving over" }]} />
+        <PageHead title="Moving off MEE6">
+          The hardest part of switching is usually your members&apos; levels. Here&apos;s how to take them with you.
+        </PageHead>
+        <section className="border-t py-10">
+          <h2 className="mb-3 text-2xl font-bold tracking-tight">Export your leveling data</h2>
+          <p className="text-[1.0625rem] leading-relaxed">
+            These libraries read your server&apos;s levels from MEE6&apos;s leveling API, so you can move them to another bot.
+          </p>
+          <ItemGroup className="mt-6 gap-0 rounded-xl ring-1 ring-foreground/10">
+            {libs.map((l, i) => (
+              <Fragment key={l.name}>
+                {i > 0 && <ItemSeparator className="my-0" />}
+                <Item render={<a href={l.url} target="_blank" rel="noopener" />} className="rounded-none px-4 py-3 first:rounded-t-xl last:rounded-b-xl">
+                  <ItemContent>
+                    <ItemTitle className="font-mono text-[0.9375rem]">{l.name}</ItemTitle>
+                  </ItemContent>
+                  <ItemActions>
+                    <Badge variant="secondary">{l.lang}</Badge>
+                    <ExternalLinkIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+                  </ItemActions>
+                </Item>
+              </Fragment>
+            ))}
+          </ItemGroup>
+          <p className="mt-6 text-[1.0625rem] leading-relaxed">
+            Some leveling bots can import a MEE6 leaderboard for you. See the{" "}
+            <Link href="/mee6-plugin-replacements/essentials/leveling" className="font-medium underline underline-offset-4">leveling alternatives</Link>.
+          </p>
+        </section>
+      </div>
+      <Cta />
+    </>
   );
 }
