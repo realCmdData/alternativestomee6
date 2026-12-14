@@ -79,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-6 px-5">
             <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/icon-192.png" alt="" width={28} height={28} className="size-7 rounded-[22%] ring-1 ring-foreground/10" />
+              <img src="/logo.png" alt="" width={28} height={28} className="size-7" />
               Alternatives to MEE6
             </Link>
             <nav aria-label="Main" className="ml-auto hidden items-center gap-1 md:flex">
