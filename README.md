@@ -56,20 +56,6 @@ npm test        # validates content/data.json and the markdown renderer
 
 In development you don't need any environment variables. `/admin` opens without sign-in and saves to your local files.
 
-### Configure the admin dashboard
-
-Copy [`.env.example`](.env.example) to `.env.local`, or set these in Vercel:
-
-| Variable | What it's for |
-| --- | --- |
-| `GITHUB_REPO` | The repo that holds the content, e.g. `realCmdData/alternativestomee6` |
-| `GITHUB_TOKEN` | Fine-grained token limited to that repo, with **Contents** and **Issues** set to read and write |
-| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | A [GitHub OAuth app](https://github.com/settings/developers) with the callback URL `https://<your-domain>/api/auth/callback` |
-| `ADMIN_GITHUB_USERS` | Comma-separated GitHub usernames allowed into `/admin` |
-| `AUTH_SECRET` | 32+ random characters for signing sessions (`openssl rand -base64 32`) |
-| `NEXT_PUBLIC_SITE_URL` | The public URL, used in canonical links and the sitemap |
-| `NEXT_PUBLIC_HCAPTCHA_SITEKEY`, `HCAPTCHA_SECRET` | [hCaptcha](https://dashboard.hcaptcha.com) keys for the suggestion form. Once both are set, every suggestion needs a solved captcha |
-
 ## License
 
 [GPL-3.0](LICENSE). Not affiliated with MEE6 or any bot listed.
