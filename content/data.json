@@ -35,6 +35,35 @@
       "bestFor": "Atlas is very customizable, mostly thanks to Actions, which do the same job as Dyno's custom commands. Atlas presents them in a more programmer-oriented way, so beginners and people who don't write code may find them hard going.",
       "pricing": "Atlas makes money by capping how much of a feature you can use and by locking a few features entirely. It's far less restrictive than MEE6, but it's the same model, and nothing stops it from tightening those limits the way MEE6 did.\n\nPrime is €5 a month.",
       "images": []
+    },
+    {
+      "slug": "maki",
+      "name": "Maki",
+      "url": "https://maki.gg/",
+      "price": "Free • Premium from $7-10/mo",
+      "tagline": "Run your whole community with one app; asterisk.",
+      "overview": "Maki is the new bot that does it all. Welcoming, Moderation, Economy, Music, Logs, Giveaways, you name it, it's probably on there. Maki has a sleek web dashboard, that lets you customize everything about the bot, and only turn on modules you know you're going to be using. \n\nUnfortunately there are quite a few settings within the dashboard that are locked behind premium, similar to MEE6, and it doesn't tell you this on the main dashboard with the overview of the modules, but only by a little star next to the option you want to configure. \n\nThough in fairness, the options that are premium are mostly customization options or AI-based options that either don't harm the core functionality, or would cost the developer to implement in the first place. \n\nUnfortunately a few things are inexplicably locked behind premium which I don't think should be; things like sticker logs, voice logs, certain leveling customizations like XP formula, and the welcome image text colour for whatever strange reason.",
+      "bestFor": "Maki is a good option for those who like the familiar dashboard design, feature parity and large community support that exists with Dyno and MEE6. \n\nI would **not** suggest this bot for Leveling however. The free tier level cap of only 25 levels makes this borderline useless for anyone not running a \"friend-group\" tier server. ",
+      "pricing": "Pricing is similar to that of other large bots, although their tendency to lock out weirdly niche features and also have some features in the free tier with comically low limits, and even still fairly middling limits with the premium tier (Only 10 saved embed messages for premium?)",
+      "images": [
+        {
+          "src": "/showcase/maki-e3ce3b.webp",
+          "alt": "Maki Dashboard"
+        },
+        {
+          "src": "/showcase/maki-5d8131.webp",
+          "alt": "Maki Moderation"
+        },
+        {
+          "src": "/showcase/maki-5dd0c7.webp",
+          "alt": "Maki Features"
+        },
+        {
+          "src": "/showcase/maki-63b228.webp",
+          "alt": "Maki Premium"
+        }
+      ],
+      "logo": "/showcase/maki-logo-8b5036.webp"
     }
   ],
   "features": [
