@@ -5,6 +5,7 @@ import { toHtml } from "./markdown.ts";
 import { splitPrice } from "./price.ts";
 import { matches, searchText } from "./search.ts";
 import { validate } from "./validate.ts";
+import { FIT, MAX, place, zoomAt } from "./zoom.ts";
 
 const data = JSON.parse(readFileSync(new URL("../content/data.json", import.meta.url), "utf8"));
 
@@ -49,4 +50,13 @@ test("search finds plugins by name, bot and everyday words", () => {
   assert.ok(!matches(mod, "wick leveling"));
   assert.ok(!matches(mod, "ai"));
   assert.ok(matches(searchText("ai-bots", "AI Bots", "Helper.gg"), "ai helper.gg"));
+});
+
+test("zooming keeps the spot under the cursor in place and the image on screen", () => {
+  const stage = { w: 1000, h: 500 }, img = { w: 2000, h: 1000 };
+  assert.deepEqual(zoomAt(FIT, 2, { x: 100, y: 50 }, stage, img), { s: 2, x: -100, y: -50 });
+  assert.deepEqual(place({ s: 2, x: 9999, y: -9999 }, stage, img), { s: 2, x: 500, y: -250 });
+  assert.equal(zoomAt(FIT, 99, { x: 0, y: 0 }, stage, img).s, MAX);
+  const out = zoomAt({ s: 2, x: 500, y: 250 }, 0.5, { x: 0, y: 0 }, stage, img);
+  assert.ok(out.s === 1 && Math.abs(out.x) === 0 && Math.abs(out.y) === 0);
 });
