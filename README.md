@@ -76,7 +76,7 @@ Copy [`.env.example`](.env.example) to `.env.local`, or set these in Vercel:
 
 | Variable | What it's for |
 | --- | --- |
-| `GITHUB_REPO` | The repo that holds the content, e.g. `realCmdData/alternativestomee6-web` |
+| `GITHUB_REPO` | The repo that holds the content, e.g. `realCmdData/alternativestomee6` |
 | `GITHUB_TOKEN` | Fine-grained token limited to that repo, with **Contents** and **Issues** set to read and write |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | A [GitHub OAuth app](https://github.com/settings/developers) with the callback URL `https://<your-domain>/api/auth/callback` |
 | `ADMIN_GITHUB_USERS` | Comma-separated GitHub usernames allowed into `/admin` |

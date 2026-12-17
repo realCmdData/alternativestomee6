@@ -43,7 +43,7 @@ export const SITE = {
   name: "Alternatives to MEE6",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://alternativestomee6.com",
   discord: "https://discord.gg/CGDxnTQSTj",
-  repo: `https://github.com/${process.env.GITHUB_REPO ?? "realCmdData/alternativestomee6-web"}`,
+  repo: `https://github.com/${process.env.GITHUB_REPO ?? "realCmdData/alternativestomee6"}`,
 };
 
 export const premiumCount = (data: SiteData) => data.features.filter((f) => f.mee6.premium && !f.mee6.price).length;

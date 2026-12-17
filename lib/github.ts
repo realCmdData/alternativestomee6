@@ -9,7 +9,7 @@ import type { SiteData } from "./data";
 // With GITHUB_TOKEN set, the repo is the database: edits become commits, submissions become issues.
 // Without it (local dev), the same calls read and write files on disk.
 const TOKEN = process.env.GITHUB_TOKEN;
-const REPO = process.env.GITHUB_REPO ?? "realCmdData/alternativestomee6-web";
+const REPO = process.env.GITHUB_REPO ?? "realCmdData/alternativestomee6";
 const BRANCH = process.env.GITHUB_BRANCH ?? "main";
 const DATA_PATH = "content/data.json";
 const LOCAL_SUBS = path.join(process.cwd(), ".local", "submissions.json");
