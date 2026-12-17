@@ -1,8 +1,8 @@
 # Alternatives to MEE6
 
-**Free Discord bots that replace MEE6, plugin by plugin.** MEE6 charges €12 a month for 13 of its 20 plugins. [alternativestomee6.com](https://www.alternativestomee6.com) lists bots that do the same jobs for free or for a lot less: leveling, moderation, welcome messages, reaction roles, tickets, polls, music and more.
+**Free Discord bots that replace MEE6, plugin by plugin.** MEE6 charges €12 a month for 13 of its 20 plugins. [alternativestomee6.com](https://alternativestomee6.com) lists bots that do the same jobs for free or for a lot less: leveling, moderation, welcome messages, reaction roles, tickets, polls, music and more.
 
-[![Website](https://img.shields.io/badge/site-alternativestomee6.com-0a0a0b)](https://www.alternativestomee6.com)
+[![Website](https://img.shields.io/badge/site-alternativestomee6.com-0a0a0b)](https://alternativestomee6.com)
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/CGDxnTQSTj)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
@@ -16,40 +16,40 @@ If you want one bot that covers most of what MEE6 does:
 
 | Bot | Good for | Price |
 | --- | --- | --- |
-| [Sapphire](https://www.alternativestomee6.com/all-in-one-replacements/sapphire) | Experienced admins who want every setting | Free, optional branding €5 to €15/mo |
-| [Dyno](https://www.alternativestomee6.com/all-in-one-replacements/dyno) | Almost any server, especially role-heavy ones | Free, Premium from $5/mo |
-| [Atlas](https://www.alternativestomee6.com/all-in-one-replacements/atlas) | People who liked the old MEE6 dashboard | Free, Prime €5/mo |
+| [Sapphire](https://alternativestomee6.com/all-in-one-replacements/sapphire) | Experienced admins who want every setting | Free, optional branding €5 to €15/mo |
+| [Dyno](https://alternativestomee6.com/all-in-one-replacements/dyno) | Almost any server, especially role-heavy ones | Free, Premium from $5/mo |
+| [Atlas](https://alternativestomee6.com/all-in-one-replacements/atlas) | People who liked the old MEE6 dashboard | Free, Prime €5/mo |
 
 ## Replace one MEE6 plugin at a time
 
 | MEE6 plugin | Paid on MEE6? | What to use instead |
 | --- | --- | --- |
-| [Welcome & Goodbye](https://www.alternativestomee6.com/mee6-plugin-replacements/essentials/welcome-and-goodbye) | Yes | ProBot, Welcomer |
-| [Reaction Roles](https://www.alternativestomee6.com/mee6-plugin-replacements/essentials/reaction-roles) | Yes | Discord Onboarding, Maki |
-| [Moderator](https://www.alternativestomee6.com/mee6-plugin-replacements/essentials/moderator) | Yes | Discord AutoMod, Sapphire, Wick, Zeppelin |
-| [Leveling](https://www.alternativestomee6.com/mee6-plugin-replacements/essentials/leveling) | Yes | Lurkr, Polaris |
-| [Automations](https://www.alternativestomee6.com/mee6-plugin-replacements/server-management/automations) | Yes | Atlas |
-| [Custom Commands](https://www.alternativestomee6.com/mee6-plugin-replacements/server-management/custom-commands) | Yes | Atlas, Custom Command Bot |
-| [Invite Tracker](https://www.alternativestomee6.com/mee6-plugin-replacements/server-management/invite-tracker) | Yes | Invite Management (Invi Bot), Invite Tracker |
-| [Ticketing](https://www.alternativestomee6.com/mee6-plugin-replacements/server-management/ticketing) | Yes | Ticket King, Helper.gg, Tickety, Ticket Tool |
-| [Polls](https://www.alternativestomee6.com/mee6-plugin-replacements/utilities/polls) | Yes | Dyno, EasyPoll |
-| [Embed Messages](https://www.alternativestomee6.com/mee6-plugin-replacements/utilities/embed-messages) | Yes | Embed Generator, Atlas |
-| [Recording](https://www.alternativestomee6.com/mee6-plugin-replacements/utilities/audio-recording) | 2 minutes free | Craig |
-| [Reminders](https://www.alternativestomee6.com/mee6-plugin-replacements/utilities/reminders) | No | Dyno |
-| [Statistics Channel](https://www.alternativestomee6.com/mee6-plugin-replacements/utilities/statistics-channel) | Yes | Statbot, ServerStats |
-| [Temporary Channels](https://www.alternativestomee6.com/mee6-plugin-replacements/utilities/temporary-channels) | Yes | EmpyManager, TempVoice |
-| [Audit Logging](https://www.alternativestomee6.com/mee6-plugin-replacements/audit-logging) | No | Logger |
-| [Birthdays](https://www.alternativestomee6.com/mee6-plugin-replacements/birthdays) | No | Birthday Bot |
-| [Economy](https://www.alternativestomee6.com/mee6-plugin-replacements/economy) | No | UnbelievaBoat |
-| [Music](https://www.alternativestomee6.com/mee6-plugin-replacements/music-queue) | No | Jockie Music, Green-bot, Chip Bot |
-| [Music Quiz](https://www.alternativestomee6.com/mee6-plugin-replacements/music-quiz) | No | Jockie Music, K-pop Music Quiz |
-| [Social Media Notifications](https://www.alternativestomee6.com/mee6-plugin-replacements/social-media-notifications) | Yes | MonitoRSS, Pingcord, Sapphire |
+| [Welcome & Goodbye](https://alternativestomee6.com/mee6-plugin-replacements/essentials/welcome-and-goodbye) | Yes | ProBot, Welcomer |
+| [Reaction Roles](https://alternativestomee6.com/mee6-plugin-replacements/essentials/reaction-roles) | Yes | Discord Onboarding, Maki |
+| [Moderator](https://alternativestomee6.com/mee6-plugin-replacements/essentials/moderator) | Yes | Discord AutoMod, Sapphire, Wick, Zeppelin |
+| [Leveling](https://alternativestomee6.com/mee6-plugin-replacements/essentials/leveling) | Yes | Lurkr, Polaris |
+| [Automations](https://alternativestomee6.com/mee6-plugin-replacements/server-management/automations) | Yes | Atlas |
+| [Custom Commands](https://alternativestomee6.com/mee6-plugin-replacements/server-management/custom-commands) | Yes | Atlas, Custom Command Bot |
+| [Invite Tracker](https://alternativestomee6.com/mee6-plugin-replacements/server-management/invite-tracker) | Yes | Invite Management (Invi Bot), Invite Tracker |
+| [Ticketing](https://alternativestomee6.com/mee6-plugin-replacements/server-management/ticketing) | Yes | Ticket King, Helper.gg, Tickety, Ticket Tool |
+| [Polls](https://alternativestomee6.com/mee6-plugin-replacements/utilities/polls) | Yes | Dyno, EasyPoll |
+| [Embed Messages](https://alternativestomee6.com/mee6-plugin-replacements/utilities/embed-messages) | Yes | Embed Generator, Atlas |
+| [Recording](https://alternativestomee6.com/mee6-plugin-replacements/utilities/audio-recording) | 2 minutes free | Craig |
+| [Reminders](https://alternativestomee6.com/mee6-plugin-replacements/utilities/reminders) | No | Dyno |
+| [Statistics Channel](https://alternativestomee6.com/mee6-plugin-replacements/utilities/statistics-channel) | Yes | Statbot, ServerStats |
+| [Temporary Channels](https://alternativestomee6.com/mee6-plugin-replacements/utilities/temporary-channels) | Yes | EmpyManager, TempVoice |
+| [Audit Logging](https://alternativestomee6.com/mee6-plugin-replacements/audit-logging) | No | Logger |
+| [Birthdays](https://alternativestomee6.com/mee6-plugin-replacements/birthdays) | No | Birthday Bot |
+| [Economy](https://alternativestomee6.com/mee6-plugin-replacements/economy) | No | UnbelievaBoat |
+| [Music](https://alternativestomee6.com/mee6-plugin-replacements/music-queue) | No | Jockie Music, Green-bot, Chip Bot |
+| [Music Quiz](https://alternativestomee6.com/mee6-plugin-replacements/music-quiz) | No | Jockie Music, K-pop Music Quiz |
+| [Social Media Notifications](https://alternativestomee6.com/mee6-plugin-replacements/social-media-notifications) | Yes | MonitoRSS, Pingcord, Sapphire |
 
-Moving your members' levels off MEE6? See [Moving off MEE6](https://www.alternativestomee6.com/resources-and-help-for-transitioning) for export tools.
+Moving your members' levels off MEE6? See [Moving off MEE6](https://alternativestomee6.com/resources-and-help-for-transitioning) for export tools.
 
 ## Suggest a bot
 
-Know a bot that belongs here? Use the [suggestion form](https://www.alternativestomee6.com/suggest). Every suggestion becomes an issue in this repo labelled `submission`, and approved ones go straight onto the site. You can also open a pull request that edits [`content/data.json`](content/data.json).
+Know a bot that belongs here? Use the [suggestion form](https://alternativestomee6.com/suggest). Every suggestion becomes an issue in this repo labelled `submission`, and approved ones go straight onto the site. You can also open a pull request that edits [`content/data.json`](content/data.json).
 
 ## How the site works
 
@@ -58,7 +58,7 @@ The site is a [Next.js](https://nextjs.org) app hosted on [Vercel](https://verce
 - **Public pages** are generated statically at build time, so they load fast and rank well. Old GitBook URLs, including the `.md` versions, still work.
 - **The admin dashboard** at `/admin` lets approved GitHub users add, edit, reorder and remove alternatives and upload carousel images. Saving creates a single commit on `main`, and Vercel redeploys in about a minute.
 - **Suggestions** from the public form become GitHub issues. The dashboard lists them, and one click turns a suggestion into a draft entry. Publishing it closes the issue.
-- **SEO**: per-page titles and descriptions that also feed the Open Graph and Twitter tags, canonical URLs, a sitemap, `robots.txt`, JSON-LD (`Organization`, `WebSite`, `BreadcrumbList`, `ItemList` and `SoftwareApplication`), a favicon and web app manifest, and an [`llms.txt`](https://www.alternativestomee6.com/llms.txt) index for AI assistants.
+- **SEO**: per-page titles and descriptions that also feed the Open Graph and Twitter tags, canonical URLs, a sitemap, `robots.txt`, JSON-LD (`Organization`, `WebSite`, `BreadcrumbList`, `ItemList` and `SoftwareApplication`), a favicon and web app manifest, and an [`llms.txt`](https://alternativestomee6.com/llms.txt) index for AI assistants.
 
 ### Run it locally
 

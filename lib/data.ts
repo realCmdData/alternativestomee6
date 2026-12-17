@@ -42,7 +42,7 @@ export const MORE = { title: "More plugins", blurb: "Everything else MEE6 offers
 
 export const SITE = {
   name: "Alternatives to MEE6",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.alternativestomee6.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://alternativestomee6.com",
   discord: "https://discord.gg/CGDxnTQSTj",
   repo: `https://github.com/${process.env.GITHUB_REPO ?? "realCmdData/alternativestomee6-web"}`,
 };
