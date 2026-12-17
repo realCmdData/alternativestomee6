@@ -4,9 +4,8 @@ import Cta from "@/components/Cta";
 import { botGroup, pluginGroups } from "@/components/FeatureList";
 import Finder from "@/components/Finder";
 import Video from "@/components/Video";
-import { SITE, data } from "@/lib/data";
+import { SITE, data, premiumCount } from "@/lib/data";
 
-const premiumCount = data.features.filter((f) => f.mee6.premium).length;
 const botCount = new Set([
   ...data.allInOne.map((b) => b.name),
   ...data.features.flatMap((f) => f.entries.filter((e) => e.verdict !== "avoid").map((e) => e.name)),

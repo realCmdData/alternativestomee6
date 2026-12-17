@@ -106,15 +106,15 @@ function FeaturePage({ f }: { f: Feature }) {
       <Split
         head={
           <PageHead title={f.title}>
-            {recommended.length === 1 ? "The bot we recommend" : `${recommended.length} bots we recommend`} instead of MEE6&apos;s{" "}
-            {f.title} plugin.
+            {recommended.length === 0 ? "No picks yet" : recommended.length === 1 ? "The bot we recommend" : `${recommended.length} bots we recommend`}{" "}
+            {recommended.length === 0 ? "for replacing" : "instead of"} MEE6&apos;s {f.title} plugin.
           </PageHead>
         }
         after={
           <div className="grid gap-8">
             <section>
               <h2 className="mb-1 text-sm font-semibold">On MEE6</h2>
-              <Price price={f.mee6.premium ? "€12/mo · Premium only" : "Free"} avoid={f.mee6.premium} />
+              <Price price={f.mee6.premium ? (f.mee6.price ? `${f.mee6.price} · Not included in Premium` : "€12/mo · Premium only") : "Free"} avoid={f.mee6.premium} />
               <div className="mt-2 grid gap-2 text-sm text-muted-foreground">
                 {f.mee6.quote && (
                   <>
@@ -136,6 +136,7 @@ function FeaturePage({ f }: { f: Feature }) {
         }
       >
         <div className="divide-y border-y md:border-t-0">
+          {f.entries.length === 0 && <p className="py-7 text-muted-foreground md:pt-0">We&apos;re still choosing bots for this one.</p>}
           {f.entries.map((e) => {
             const avoid = e.verdict === "avoid";
             return (

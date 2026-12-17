@@ -47,4 +47,6 @@ test("search finds plugins by name, bot and everyday words", () => {
   const mod = searchText("moderator", "Moderator", "Wick");
   for (const q of ["", "  ", "Moderator", "wick", "moderation bot", "ban"]) assert.ok(matches(mod, q), q);
   assert.ok(!matches(mod, "wick leveling"));
+  assert.ok(!matches(mod, "ai"));
+  assert.ok(matches(searchText("ai-bots", "AI Bots", "Helper.gg"), "ai helper.gg"));
 });

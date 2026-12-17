@@ -43,6 +43,7 @@ export function validate(d: unknown): string[] {
     need(isStr(f?.title, 80) && f.title.trim() !== "", `${w}: title is required.`);
     need(f?.section === null || SECTION_SLUGS.includes(f?.section as string), `${w}: unknown section.`);
     need(typeof f?.mee6?.premium === "boolean", `${w}: MEE6 premium flag missing.`);
+    need(f?.mee6?.price === undefined || isStr(f.mee6.price, 40), `${w}: MEE6 price too long.`);
     need(f?.mee6?.quote === undefined || isStr(f.mee6.quote, 500), `${w}: MEE6 quote too long.`);
     need(f?.mee6?.note === undefined || isStr(f.mee6.note, 1000), `${w}: MEE6 note too long.`);
     if (!Array.isArray(f?.entries)) return void errs.push(`${w}: entries must be a list.`);

@@ -15,7 +15,8 @@ export type Feature = {
   slug: string;
   title: string;
   section: SectionSlug | null;
-  mee6: { premium: boolean; quote?: string; note?: string };
+  // price: what MEE6 charges when the plugin is sold separately from Premium.
+  mee6: { premium: boolean; price?: string; quote?: string; note?: string };
   entries: Entry[];
 };
 export type Bot = {
@@ -49,6 +50,8 @@ export const SITE = {
 
 export const data = raw as SiteData;
 
+export const premiumCount = data.features.filter((f) => f.mee6.premium && !f.mee6.price).length;
+
 export const featurePath = (f: Pick<Feature, "slug" | "section">) =>
   `/mee6-plugin-replacements/${f.section ? `${f.section}/` : ""}${f.slug}`;
 
@@ -57,6 +60,7 @@ export const featuresIn = (section: SectionSlug | null) => data.features.filter(
 export function featureDescription(f: Feature) {
   const names = [...new Set(f.entries.filter((e) => e.verdict !== "avoid").map((e) => e.name))];
   const lead = f.mee6.premium ? `MEE6 charges for ${f.title}.` : `Better options than MEE6's ${f.title} plugin.`;
+  if (!names.length) return `${lead} We're still choosing alternatives to recommend.`;
   return `${lead} Free and cheaper alternatives we've tested: ${names.join(", ")}.`;
 }
 

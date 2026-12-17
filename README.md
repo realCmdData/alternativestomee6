@@ -1,6 +1,6 @@
 # Alternatives to MEE6
 
-**Free Discord bots that replace MEE6, plugin by plugin.** MEE6 charges €12 a month for 13 of its 20 plugins. [alternativestomee6.com](https://alternativestomee6.com) lists bots that do the same jobs for free or for a lot less: leveling, moderation, welcome messages, reaction roles, tickets, polls, music and more.
+**Free Discord bots that replace MEE6, plugin by plugin.** MEE6 charges €12 a month for 16 of its 26 plugins. [alternativestomee6.com](https://alternativestomee6.com) lists bots that do the same jobs for free or for a lot less: leveling, moderation, welcome messages, reaction roles, tickets, polls, music and more.
 
 [![Website](https://img.shields.io/badge/site-alternativestomee6.com-0a0a0b)](https://alternativestomee6.com)
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/CGDxnTQSTj)

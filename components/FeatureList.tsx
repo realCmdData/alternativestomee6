@@ -8,12 +8,12 @@ import { searchText } from "@/lib/search";
 const row = "-mx-3 flex items-center gap-4 rounded-md px-3 transition-colors hover:bg-muted";
 
 // "€12/mo Free": what MEE6 charges next to what the alternatives cost.
-const Cmp = ({ premium, free }: { premium: boolean; free: boolean }) => (
+const Cmp = ({ premium, price = "€12/mo", free }: { premium: boolean; price?: string; free: boolean }) => (
   <span className="ml-auto shrink-0 text-sm whitespace-nowrap text-muted-foreground">
     {premium ? (
       <>
         <span className="sr-only">MEE6 charges </span>
-        <s className="decoration-pay">€12/mo</s>
+        <s className="decoration-pay">{price}</s>
         {free && <b className="ml-2 font-semibold text-free">Free</b>}
       </>
     ) : (
@@ -34,10 +34,10 @@ function FeatureRow({ f }: { f: Feature }) {
           <span className="flex shrink-0 gap-1 max-sm:hidden">
             {bots.slice(0, 3).map((e) => <Logo key={e.id} src={e.logo} name={e.name} size={22} />)}
           </span>
-          <span className="truncate">{bots.map((e) => e.name).join(", ")}</span>
+          <span className="truncate">{bots.map((e) => e.name).join(", ") || "No picks yet"}</span>
         </span>
       </span>
-      <Cmp premium={f.mee6.premium} free={bots.some((e) => splitPrice(e.price).free)} />
+      <Cmp premium={f.mee6.premium} price={f.mee6.price} free={bots.some((e) => splitPrice(e.price).free)} />
     </Link>
   );
 }

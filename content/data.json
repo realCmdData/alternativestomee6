@@ -315,6 +315,28 @@
       ]
     },
     {
+      "slug": "verification",
+      "title": "Verification",
+      "section": "server-management",
+      "mee6": {
+        "premium": true,
+        "quote": "New members click Verify and solve a quick captcha before they can see your channels.",
+        "note": "MEE6 only lets you set it up on servers with fewer than 500 members."
+      },
+      "entries": []
+    },
+    {
+      "slug": "auto-roles",
+      "title": "Auto-roles",
+      "section": "server-management",
+      "mee6": {
+        "premium": true,
+        "quote": "Pick the roles every newcomer should get. MEE6 gives them the moment someone joins, or once they accept your rules.",
+        "note": "On MEE6 this is a setting inside Welcome & Goodbye, so you need Premium to use it."
+      },
+      "entries": []
+    },
+    {
       "slug": "polls",
       "title": "Polls",
       "section": "utilities",
@@ -669,6 +691,47 @@
           "images": []
         }
       ]
+    },
+    {
+      "slug": "giveaways",
+      "title": "Giveaways",
+      "section": null,
+      "mee6": {
+        "premium": true,
+        "quote": "Launch giveaways and lotteries in your server in one click."
+      },
+      "entries": []
+    },
+    {
+      "slug": "ai-bots",
+      "title": "AI Bots",
+      "section": null,
+      "mee6": {
+        "premium": true,
+        "price": "Paid add-on",
+        "note": "MEE6 splits its AI into MEE6 AI, AI Characters and Bot Maker. Each has its own plans, and Premium includes none of them. Without a Bot Maker plan, the modules you build run on your server for 3 days, once per Discord account."
+      },
+      "entries": []
+    },
+    {
+      "slug": "game-updates",
+      "title": "Game Updates",
+      "section": null,
+      "mee6": {
+        "premium": false,
+        "note": "MEE6's free plan covers 3 games per server, including role pings. Following more needs Premium."
+      },
+      "entries": []
+    },
+    {
+      "slug": "starboards",
+      "title": "Starboards",
+      "section": null,
+      "mee6": {
+        "premium": false,
+        "note": "Starboards are one of the few things MEE6 doesn't charge for. You can have up to 10 per server."
+      },
+      "entries": []
     }
   ]
 }

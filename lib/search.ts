@@ -8,6 +8,8 @@ const ALIASES: Record<string, string> = {
   "custom-commands": "slash",
   "invite-tracker": "invites tracking",
   ticketing: "tickets support help desk",
+  verification: "captcha verify gate alt accounts raid",
+  "auto-roles": "autorole autoroles join role assign",
   polls: "vote voting",
   "embed-messages": "announcements editor",
   "audio-recording": "record voice podcast",
@@ -20,9 +22,15 @@ const ALIASES: Record<string, string> = {
   "music-queue": "songs player",
   "music-quiz": "guess the song game",
   "social-media-notifications": "youtube twitch tiktok instagram reddit twitter rss feed alerts",
+  giveaways: "raffle contest prize lottery",
+  "ai-bots": "artificial intelligence chatgpt claude chatbot characters image bot maker personalizer",
+  "game-updates": "patch notes steam epic free games news",
+  starboards: "star pin best messages highlights hall of fame",
 };
 
 export const searchText = (...parts: string[]) => [...parts, ...parts.map((p) => ALIASES[p] ?? ""), "bot plugin"].join(" ").toLowerCase();
 
-// Every typed word has to appear somewhere in the text.
-export const matches = (text: string, query: string) => query.toLowerCase().trim().split(/\s+/).every((w) => text.includes(w));
+const words = (s: string) => ` ${s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()}`;
+
+// Every typed word has to start a word in the text, so "ai" doesn't find "raid".
+export const matches = (text: string, query: string) => words(query).trim().split(" ").every((w) => words(text).includes(` ${w}`));
