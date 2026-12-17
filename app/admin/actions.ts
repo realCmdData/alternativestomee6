@@ -40,9 +40,10 @@ export async function upload(base64: string, type: string, name: string) {
   }
 }
 
-export async function decline(issue: number) {
+export async function decline(issue: number, reason: string) {
   await requireAdmin();
-  await closeSubmission(issue, "Thanks for the suggestion. We've decided not to add this one for now.", false);
+  const why = reason.trim().slice(0, 1000);
+  await closeSubmission(issue, `Thanks for the suggestion. We've decided not to add this one for now.${why && `\n\n**Reason:** ${why}`}`, false);
 }
 
 export async function reload() {

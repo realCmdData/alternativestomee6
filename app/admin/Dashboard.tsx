@@ -220,10 +220,14 @@ export default function Dashboard({ initial, sha: initialSha, submissions, who }
         )}
 
         {tab === "submissions" ? (
-          <Submissions subs={subs} features={data.features} onAccept={acceptSubmission} onDecline={async (s) => {
-            if (!confirm(`Decline "${s.name}"? This closes the suggestion on GitHub.`)) return;
-            await decline(s.number);
-            setSubs((l) => l.filter((x) => x.number !== s.number));
+          <Submissions subs={subs} features={data.features} onAccept={acceptSubmission} onDecline={async (s, reason) => {
+            try {
+              await decline(s.number, reason);
+              setSubs((l) => l.filter((x) => x.number !== s.number));
+              setMsg({ kind: "ok", text: `${s.name} was declined and the suggestion is closed on GitHub.` });
+            } catch {
+              setMsg({ kind: "err", text: `Couldn't decline ${s.name}. Your reason is still here; try again in a moment.` });
+            }
           }} />
         ) : (
           <div className="grid items-start gap-8 md:grid-cols-[260px_1fr]">
@@ -562,7 +566,7 @@ function BotEditor({ b, change, previews, onUpload, onMove, onDelete }: EditorPr
   );
 }
 
-function Submissions({ subs, features, onAccept, onDecline }: { subs: OpenSubmission[]; features: Feature[]; onAccept: (s: OpenSubmission, target: string) => void; onDecline: (s: OpenSubmission) => void }) {
+function Submissions({ subs, features, onAccept, onDecline }: { subs: OpenSubmission[]; features: Feature[]; onAccept: (s: OpenSubmission, target: string) => void; onDecline: (s: OpenSubmission, reason: string) => Promise<void> }) {
   if (!subs.length) return <p className="py-12 text-muted-foreground">No open suggestions. New ones from the public form show up here.</p>;
   return (
     <div className="grid max-w-3xl gap-4">
@@ -573,8 +577,11 @@ function Submissions({ subs, features, onAccept, onDecline }: { subs: OpenSubmis
   );
 }
 
-function SubmissionCard({ s, features, onAccept, onDecline }: { s: OpenSubmission; features: Feature[]; onAccept: (s: OpenSubmission, target: string) => void; onDecline: (s: OpenSubmission) => void }) {
+function SubmissionCard({ s, features, onAccept, onDecline }: { s: OpenSubmission; features: Feature[]; onAccept: (s: OpenSubmission, target: string) => void; onDecline: (s: OpenSubmission, reason: string) => Promise<void> }) {
   const [target, setTarget] = useState(features.some((f) => f.slug === s.feature) || s.feature === "all-in-one" ? s.feature : features[0]?.slug);
+  const [declining, setDeclining] = useState(false);
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
   return (
     <Card>
       <CardHeader>
@@ -598,19 +605,54 @@ function SubmissionCard({ s, features, onAccept, onDecline }: { s: OpenSubmissio
         </div>
         <p className="text-[0.9375rem] whitespace-pre-wrap">{s.why}</p>
       </CardContent>
-      <CardFooter className="flex-wrap gap-2">
-        <NativeSelect value={target} onChange={(e) => setTarget(e.target.value)} aria-label="Add to">
-          <NativeSelectOption value="all-in-one">All-in-one list</NativeSelectOption>
-          {features.map((f) => <NativeSelectOption key={f.slug} value={f.slug}>{f.title}</NativeSelectOption>)}
-        </NativeSelect>
-        <Button onClick={() => onAccept(s, target)}>Add as draft</Button>
-        <Button variant="destructive" onClick={() => onDecline(s)}>Decline</Button>
-        {s.link !== "#" && (
-          <Button variant="link" nativeButton={false} render={<a href={s.link} target="_blank" rel="noopener" />}>
-            Open on GitHub
-          </Button>
-        )}
-      </CardFooter>
+      {declining ? (
+        <CardFooter>
+          <form
+            className="grid w-full gap-2"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setBusy(true);
+              await onDecline(s, reason);
+              setBusy(false);
+            }}
+          >
+            <label htmlFor={`reason-${s.number}`} className="font-medium">
+              Reason <span className="font-normal text-muted-foreground">(optional)</span>
+            </label>
+            <Textarea
+              id={`reason-${s.number}`}
+              aria-describedby={`reason-hint-${s.number}`}
+              className="bg-background"
+              rows={3}
+              maxLength={1000}
+              autoFocus
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+            />
+            <p id={`reason-hint-${s.number}`} className="text-muted-foreground">
+              Declining closes the suggestion on GitHub. The reason is posted there publicly.
+            </p>
+            <div className="mt-1 flex gap-2">
+              <Button type="submit" variant="destructive" disabled={busy}>{busy ? "Declining…" : "Decline suggestion"}</Button>
+              <Button type="button" variant="outline" disabled={busy} onClick={() => setDeclining(false)}>Cancel</Button>
+            </div>
+          </form>
+        </CardFooter>
+      ) : (
+        <CardFooter className="flex-wrap gap-2">
+          <NativeSelect value={target} onChange={(e) => setTarget(e.target.value)} aria-label="Add to">
+            <NativeSelectOption value="all-in-one">All-in-one list</NativeSelectOption>
+            {features.map((f) => <NativeSelectOption key={f.slug} value={f.slug}>{f.title}</NativeSelectOption>)}
+          </NativeSelect>
+          <Button onClick={() => onAccept(s, target)}>Add as draft</Button>
+          <Button variant="destructive" onClick={() => setDeclining(true)}>Decline</Button>
+          {s.link !== "#" && (
+            <Button variant="link" nativeButton={false} render={<a href={s.link} target="_blank" rel="noopener" />}>
+              Open on GitHub
+            </Button>
+          )}
+        </CardFooter>
+      )}
     </Card>
   );
 }
