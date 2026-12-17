@@ -121,13 +121,22 @@
           "images": []
         },
         {
-          "id": "maki",
-          "name": "Maki",
-          "url": "https://maki.gg/",
-          "logo": "/logos/maki.webp",
-          "price": "Free for 10 messages · €7/mo for 100",
-          "body": "If you need reaction roles the traditional way, Maki is a solid choice, and it does plenty besides. You can put reaction roles on up to 10 messages, with any roles you like.\n\nThe dashboard also lets you post a message yourself, copy its link and have Maki add reaction roles to it later. Premium raises the limit from 10 messages to 100 for €7 a month.",
-          "images": []
+          "id": "sapphire",
+          "name": "Sapphire",
+          "url": "https://sapph.xyz/",
+          "price": "Free · Custom Branding €5/mo",
+          "body": "Sapphires dedicated reaction role section is the gold standard for how to create a simple yet extremely effective and easy to use Discord bot quality of life feature.\n\nIt lets you use the dasboard to easily either attach reaction roles to existing messages, create new ones, configure the roles you want, and then use the interactive embed creator to craft your perfectly stylized message. \n\nSometimes, simplest is best.",
+          "images": [
+            {
+              "src": "/showcase/sapphire-c9b427.webp",
+              "alt": "Sapphire Reaction Roles"
+            },
+            {
+              "src": "/showcase/sapphire-c21b30.webp",
+              "alt": "Sapphire Embed Creator"
+            }
+          ],
+          "logo": "/showcase/sapphire-logo-65dd22.webp"
         }
       ]
     },
