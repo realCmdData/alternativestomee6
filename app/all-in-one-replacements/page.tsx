@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon } from "lucide-react";
-import { ButtonLink, Crumbs, Logo, PageHead, Price, Prose } from "@/components/bits";
+import { ButtonLink, Crumbs, Logo, Page, PageHead, Price, Prose } from "@/components/bits";
 import Cta from "@/components/Cta";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { data } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -14,40 +12,36 @@ export const metadata: Metadata = {
 
 export default function AllInOne() {
   return (
-    <>
-      <div className="mx-auto w-full max-w-3xl px-5">
-        <Crumbs path="/all-in-one-replacements" items={[{ href: "/", label: "Home" }, { label: "All-in-one bots" }]} />
-        <PageHead title="All-in-one replacements">
-          These bots cover most of what MEE6 does, so for most servers they&apos;re a drop-in replacement. If you only need one
-          feature,{" "}
-          <Link href="/mee6-plugin-replacements" className="text-foreground underline underline-offset-4">browse by feature</Link> instead.
-        </PageHead>
-        <div className="grid gap-4">
-          {data.allInOne.map((b) => (
-            <Card key={b.slug} className="gap-5">
-              <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-4 sm:grid-cols-[auto_1fr_auto]">
-                <Logo src={b.logo} name={b.name} size={56} className="row-span-2" />
-                <CardTitle className="text-2xl font-bold tracking-tight">
+    <Page>
+      <Crumbs path="/all-in-one-replacements" items={[{ href: "/", label: "Home" }, { label: "All-in-one bots" }]} />
+      <PageHead title="All-in-one replacements">
+        These bots cover most of what MEE6 does, so for most servers they&apos;re a drop-in replacement. If you only need one feature,{" "}
+        <Link href="/" className="text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">search by plugin</Link>{" "}
+        instead.
+      </PageHead>
+      {/* Subgrid lines the rows up across the columns, so the bots compare at a glance. */}
+      <ul className="mt-10 grid border-t max-md:divide-y md:grid-cols-3 md:gap-x-10">
+        {data.allInOne.map((b) => (
+          <li key={b.slug} className="grid content-start gap-y-5 py-8 md:row-span-4 md:grid-rows-subgrid">
+            <div className="flex items-center gap-4">
+              <Logo src={b.logo} name={b.name} size={48} />
+              <div>
+                <h2 className="text-xl font-bold tracking-tight">
                   <Link href={`/all-in-one-replacements/${b.slug}`} className="hover:underline hover:underline-offset-4">{b.name}</Link>
-                </CardTitle>
-                <CardDescription className="text-base">{b.tagline}</CardDescription>
-                <div className="col-span-2 pt-3 sm:col-span-1 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:pt-0">
-                  <Price price={b.price} />
-                </div>
-              </CardHeader>
-              <CardContent>
-                <Prose md={b.bestFor} className="text-base text-muted-foreground" />
-              </CardContent>
-              <CardFooter>
-                <ButtonLink href={`/all-in-one-replacements/${b.slug}`} variant="outline" size="lg">
-                  Full review of {b.name} <ArrowRightIcon data-icon="inline-end" />
-                </ButtonLink>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-      </div>
+                </h2>
+                <Price price={b.price} />
+              </div>
+            </div>
+            <p className="font-medium">{b.tagline}</p>
+            <Prose md={b.bestFor} className="text-muted-foreground" />
+            <div className="flex flex-wrap gap-2">
+              <ButtonLink href={`/all-in-one-replacements/${b.slug}`} size="lg" className="px-3.5">Read the review</ButtonLink>
+              <ButtonLink href={b.url} variant="outline" size="lg" className="px-3.5">Visit {b.name}</ButtonLink>
+            </div>
+          </li>
+        ))}
+      </ul>
       <Cta />
-    </>
+    </Page>
   );
 }

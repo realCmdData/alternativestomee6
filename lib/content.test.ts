@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { toHtml } from "./markdown.ts";
 import { splitPrice } from "./price.ts";
+import { matches, searchText } from "./search.ts";
 import { validate } from "./validate.ts";
 
 const data = JSON.parse(readFileSync(new URL("../content/data.json", import.meta.url), "utf8"));
@@ -40,4 +41,10 @@ test("prices split into a headline and details", () => {
   assert.deepEqual(splitPrice("Free for 25 Actions · €5 for 100"), { free: true, main: "Free", details: ["for 25 Actions", "€5 for 100"] });
   assert.deepEqual(splitPrice("Free, built into Discord"), { free: true, main: "Free", details: ["built into Discord"] });
   assert.deepEqual(splitPrice("Not recommended"), { free: false, main: "Not recommended", details: [] });
+});
+
+test("search finds plugins by name, bot and everyday words", () => {
+  const mod = searchText("moderator", "Moderator", "Wick");
+  for (const q of ["", "  ", "Moderator", "wick", "moderation bot", "ban"]) assert.ok(matches(mod, q), q);
+  assert.ok(!matches(mod, "wick leveling"));
 });

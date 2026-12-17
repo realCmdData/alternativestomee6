@@ -6,8 +6,8 @@
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 @theme inline {
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
-  --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-heading: var(--font-schibsted), system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -38,51 +38,51 @@
 }
 
 :root {
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.2 0 0);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.21 0.012 250);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0 0);
+  --card-foreground: oklch(0.21 0.012 250);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0 0);
-  --primary: oklch(0.2 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.96 0 0);
-  --secondary-foreground: oklch(0.2 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.5 0 0);
-  --accent: oklch(0.96 0 0);
-  --accent-foreground: oklch(0.2 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0 0);
-  --input: oklch(0.91 0 0);
-  --ring: oklch(0.708 0 0);
+  --popover-foreground: oklch(0.21 0.012 250);
+  --primary: oklch(0.5 0.14 245);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.965 0.004 250);
+  --secondary-foreground: oklch(0.21 0.012 250);
+  --muted: oklch(0.965 0.004 250);
+  --muted-foreground: oklch(0.5 0.012 250);
+  --accent: oklch(0.965 0.004 250);
+  --accent-foreground: oklch(0.21 0.012 250);
+  --destructive: oklch(0.55 0.21 27);
+  --border: oklch(0.915 0.005 250);
+  --input: oklch(0.84 0.008 250);
+  --ring: oklch(0.5 0.14 245);
   --pay: oklch(0.55 0.2 27);
-  --free: oklch(0.52 0.14 150);
-  --radius: 0.75rem;
+  --free: oklch(0.5 0.13 150);
+  --radius: 0.5rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.97 0 0);
-    --card: oklch(0.19 0 0);
-    --card-foreground: oklch(0.97 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.97 0 0);
-    --primary: oklch(0.95 0 0);
-    --primary-foreground: oklch(0.2 0 0);
-    --secondary: oklch(0.26 0 0);
-    --secondary-foreground: oklch(0.97 0 0);
-    --muted: oklch(0.24 0 0);
-    --muted-foreground: oklch(0.7 0 0);
-    --accent: oklch(0.26 0 0);
-    --accent-foreground: oklch(0.97 0 0);
+    --background: oklch(0.175 0.008 250);
+    --foreground: oklch(0.96 0.003 250);
+    --card: oklch(0.175 0.008 250);
+    --card-foreground: oklch(0.96 0.003 250);
+    --popover: oklch(0.215 0.01 250);
+    --popover-foreground: oklch(0.96 0.003 250);
+    --primary: oklch(0.82 0.1 225);
+    --primary-foreground: oklch(0.2 0.03 240);
+    --secondary: oklch(0.25 0.01 250);
+    --secondary-foreground: oklch(0.96 0.003 250);
+    --muted: oklch(0.235 0.01 250);
+    --muted-foreground: oklch(0.72 0.01 250);
+    --accent: oklch(0.25 0.01 250);
+    --accent-foreground: oklch(0.96 0.003 250);
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    --border: oklch(1 0 0 / 11%);
+    --input: oklch(1 0 0 / 20%);
+    --ring: oklch(0.82 0.1 225);
     --pay: oklch(0.7 0.18 25);
-    --free: oklch(0.78 0.17 150);
+    --free: oklch(0.78 0.15 150);
   }
 }
 
@@ -95,14 +95,10 @@
     color-scheme: light dark;
   }
   body {
-    @apply relative bg-background text-foreground;
+    @apply bg-background text-foreground selection:bg-primary selection:text-primary-foreground;
   }
   h1, h2, h3 {
     @apply font-heading text-balance;
-  }
-  /* Solid fields so the background dots never show through. Dark mode's own fill (a utility) still wins. */
-  [data-slot="input"], [data-slot="textarea"], [data-slot="native-select"] {
-    @apply bg-card;
   }
 }
 
@@ -112,7 +108,7 @@
     @apply mb-4 leading-relaxed last:mb-0;
   }
   .prose a {
-    @apply font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground;
+    @apply text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
   }
   .prose strong {
     @apply font-semibold text-foreground;

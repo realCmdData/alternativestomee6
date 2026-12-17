@@ -1,51 +1,77 @@
 import Link from "next/link";
-import { Fragment } from "react";
-import { ChevronRightIcon } from "lucide-react";
-import { Logo } from "./bits";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, ItemTitle } from "@/components/ui/item";
-import { featurePath, featuresIn, type SectionSlug } from "@/lib/data";
+import { Logo, Price } from "./bits";
+import type { Group } from "./Finder";
+import { MORE, SECTIONS, data, featurePath, featuresIn, type Bot, type Feature, type SectionSlug } from "@/lib/data";
 import { splitPrice } from "@/lib/price";
+import { searchText } from "@/lib/search";
 
-// "€12/mo → Free": what MEE6 charges next to what the alternatives cost.
-export const Cmp = ({ premium, free }: { premium: boolean; free: boolean }) =>
-  premium ? (
-    <span className="flex items-baseline gap-2 whitespace-nowrap">
-      <s className="text-sm text-muted-foreground decoration-pay/70" aria-label="MEE6 charges €12 a month">€12/mo</s>
-      {free && <b className="text-lg font-bold text-free">Free</b>}
-    </span>
-  ) : (
-    <span className="text-sm whitespace-nowrap text-muted-foreground">Free on MEE6</span>
-  );
+const row = "-mx-3 flex items-center gap-4 rounded-md px-3 transition-colors hover:bg-muted";
 
-export default function FeatureList({ section }: { section: SectionSlug | null }) {
-  const features = featuresIn(section);
+// "€12/mo Free": what MEE6 charges next to what the alternatives cost.
+const Cmp = ({ premium, free }: { premium: boolean; free: boolean }) => (
+  <span className="ml-auto shrink-0 text-sm whitespace-nowrap text-muted-foreground">
+    {premium ? (
+      <>
+        <span className="sr-only">MEE6 charges </span>
+        <s className="decoration-pay">€12/mo</s>
+        {free && <b className="ml-2 font-semibold text-free">Free</b>}
+      </>
+    ) : (
+      "Free on MEE6"
+    )}
+  </span>
+);
+
+const picksOf = (f: Feature) => [...new Map(f.entries.filter((e) => e.verdict !== "avoid").map((e) => [e.name, e])).values()];
+
+function FeatureRow({ f }: { f: Feature }) {
+  const bots = picksOf(f);
   return (
-    <ItemGroup className="gap-0 rounded-xl bg-card ring-1 ring-foreground/10">
-      {features.map((f, i) => {
-        const picks = f.entries.filter((e) => e.verdict !== "avoid");
-        const bots = [...new Map(picks.map((e) => [e.name, e])).values()];
-        const free = picks.some((e) => splitPrice(e.price).free);
-        return (
-          <Fragment key={f.slug}>
-            {i > 0 && <ItemSeparator className="my-0" />}
-            <Item render={<Link href={featurePath(f)} />} className="rounded-none px-4 py-3 first:rounded-t-xl last:rounded-b-xl">
-              <ItemMedia className="flex -space-x-2 max-sm:hidden" aria-hidden="true">
-                {bots.slice(0, 3).map((e) => (
-                  <Logo key={e.id} src={e.logo} name={e.name} size={28} className="ring-2 ring-card" />
-                ))}
-              </ItemMedia>
-              <ItemContent className="min-w-0">
-                <ItemTitle className="text-[0.9375rem]">{f.title}</ItemTitle>
-                <ItemDescription className="truncate">{bots.map((e) => e.name).join(", ")}</ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <Cmp premium={f.mee6.premium} free={free} />
-                <ChevronRightIcon className="size-4 text-muted-foreground" aria-hidden="true" />
-              </ItemActions>
-            </Item>
-          </Fragment>
-        );
-      })}
-    </ItemGroup>
+    <Link href={featurePath(f)} className={`${row} py-3`}>
+      <span className="min-w-0 flex-1 sm:grid sm:grid-cols-[2fr_3fr] sm:items-center sm:gap-4">
+        <span className="block font-medium">{f.title}</span>
+        <span className="flex min-w-0 items-center gap-2.5 text-sm text-muted-foreground">
+          <span className="flex shrink-0 gap-1 max-sm:hidden">
+            {bots.slice(0, 3).map((e) => <Logo key={e.id} src={e.logo} name={e.name} size={22} />)}
+          </span>
+          <span className="truncate">{bots.map((e) => e.name).join(", ")}</span>
+        </span>
+      </span>
+      <Cmp premium={f.mee6.premium} free={bots.some((e) => splitPrice(e.price).free)} />
+    </Link>
   );
+}
+
+const BotRow = ({ b }: { b: Bot }) => (
+  <Link href={`/all-in-one-replacements/${b.slug}`} className={`${row} py-3`}>
+    <Logo src={b.logo} name={b.name} size={40} />
+    <span className="min-w-0 flex-1">
+      <span className="block font-medium">{b.name}</span>
+      <span className="block text-sm text-muted-foreground">{b.tagline}</span>
+      <span className="mt-1 block sm:hidden"><Price price={b.price} /></span>
+    </span>
+    <span className="shrink-0 max-sm:hidden"><Price price={b.price} /></span>
+  </Link>
+);
+
+export const botGroup = (blurb: React.ReactNode): Group => ({
+  title: "All-in-one bots",
+  blurb,
+  items: data.allInOne.map((b) => ({ href: `/all-in-one-replacements/${b.slug}`, text: searchText(b.name, "all-in-one"), row: <BotRow b={b} /> })),
+});
+
+const pluginGroup = (title: string, blurb: string, section: SectionSlug | null): Group => ({
+  title,
+  blurb,
+  items: featuresIn(section).map((f) => ({
+    href: featurePath(f),
+    text: searchText(f.slug, f.title, ...picksOf(f).map((e) => e.name)),
+    row: <FeatureRow f={f} />,
+  })),
+});
+
+export const pluginGroups = [...SECTIONS.map((s) => pluginGroup(s.title, s.blurb, s.slug)), pluginGroup(MORE.title, MORE.blurb, null)];
+
+export default function FeatureList({ section }: { section: SectionSlug }) {
+  return <ul className="divide-y border-y">{featuresIn(section).map((f) => <li key={f.slug}><FeatureRow f={f} /></li>)}</ul>;
 }

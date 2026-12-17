@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Crumbs, PageHead } from "@/components/bits";
+import { Crumbs, Page, PageHead, Split } from "@/components/bits";
 import { data } from "@/lib/data";
 import SuggestForm from "./SuggestForm";
 
@@ -18,14 +18,17 @@ const options = [
 export default async function Suggest({ searchParams }: { searchParams: Promise<{ feature?: string }> }) {
   const { feature } = await searchParams;
   return (
-    <div className="mx-auto w-full max-w-xl px-5 pb-16">
+    <Page>
       <Crumbs path="/suggest" items={[{ href: "/", label: "Home" }, { label: "Suggest a bot" }]} />
-      <PageHead title="Suggest a bot">Found something that does a MEE6 job for free or for less? Tell us about it.</PageHead>
-      <SuggestForm
-        options={options}
-        preset={options.some((o) => o.value === feature) ? feature : undefined}
-        sitekey={process.env.NEXT_PUBLIC_HCAPTCHA_SITEKEY}
-      />
-    </div>
+      <Split head={<PageHead title="Suggest a bot">Found something that does a MEE6 job for free or for less? Tell us about it.</PageHead>}>
+        <div className="max-w-xl">
+          <SuggestForm
+            options={options}
+            preset={options.some((o) => o.value === feature) ? feature : undefined}
+            sitekey={process.env.NEXT_PUBLIC_HCAPTCHA_SITEKEY}
+          />
+        </div>
+      </Split>
+    </Page>
   );
 }

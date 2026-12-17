@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment } from "react";
 import { ExternalLinkIcon } from "lucide-react";
-import { Crumbs, PageHead } from "@/components/bits";
+import { Crumbs, Page, PageHead, Split } from "@/components/bits";
 import Cta from "@/components/Cta";
-import { Badge } from "@/components/ui/badge";
-import { Item, ItemActions, ItemContent, ItemGroup, ItemSeparator, ItemTitle } from "@/components/ui/item";
 
 export const metadata: Metadata = {
   title: "Moving off MEE6: export your levels and switch bots",
@@ -20,40 +17,36 @@ const libs = [
 
 export default function Resources() {
   return (
-    <>
-      <div className="mx-auto w-full max-w-3xl px-5">
-        <Crumbs path="/resources-and-help-for-transitioning" items={[{ href: "/", label: "Home" }, { label: "Moving over" }]} />
-        <PageHead title="Moving off MEE6">
-          The hardest part of switching is usually your members&apos; levels. Here&apos;s how to take them with you.
-        </PageHead>
-        <section className="border-t py-10">
-          <h2 className="mb-3 text-2xl font-bold tracking-tight">Export your leveling data</h2>
-          <p className="text-[1.0625rem] leading-relaxed">
-            These libraries read your server&apos;s levels from MEE6&apos;s leveling API, so you can move them to another bot.
-          </p>
-          <ItemGroup className="mt-6 gap-0 rounded-xl ring-1 ring-foreground/10">
-            {libs.map((l, i) => (
-              <Fragment key={l.name}>
-                {i > 0 && <ItemSeparator className="my-0" />}
-                <Item render={<a href={l.url} target="_blank" rel="noopener" />} className="rounded-none px-4 py-3 first:rounded-t-xl last:rounded-b-xl">
-                  <ItemContent>
-                    <ItemTitle className="font-mono text-[0.9375rem]">{l.name}</ItemTitle>
-                  </ItemContent>
-                  <ItemActions>
-                    <Badge variant="secondary">{l.lang}</Badge>
-                    <ExternalLinkIcon className="size-4 text-muted-foreground" aria-hidden="true" />
-                  </ItemActions>
-                </Item>
-              </Fragment>
-            ))}
-          </ItemGroup>
-          <p className="mt-6 text-[1.0625rem] leading-relaxed">
-            Some leveling bots can import a MEE6 leaderboard for you. See the{" "}
-            <Link href="/mee6-plugin-replacements/essentials/leveling" className="font-medium underline underline-offset-4">leveling alternatives</Link>.
-          </p>
-        </section>
-      </div>
+    <Page>
+      <Crumbs path="/resources-and-help-for-transitioning" items={[{ href: "/", label: "Home" }, { label: "Moving over" }]} />
+      <Split
+        head={
+          <PageHead title="Moving off MEE6">
+            The hardest part of switching is usually your members&apos; levels. Here&apos;s how to take them with you.
+          </PageHead>
+        }
+      >
+        <h2 className="mb-2 text-xl font-bold tracking-tight">Export your leveling data</h2>
+        <p className="max-w-[68ch] leading-relaxed">
+          These libraries read your server&apos;s levels from MEE6&apos;s leveling API, so you can move them to another bot.
+        </p>
+        <ul className="my-6 divide-y border-y">
+          {libs.map((l) => (
+            <li key={l.name}>
+              <a href={l.url} target="_blank" rel="noopener" className="-mx-3 flex items-center gap-4 rounded-md px-3 py-3 transition-colors hover:bg-muted">
+                <span className="font-mono text-[0.9375rem]">{l.name}</span>
+                <span className="ml-auto text-sm text-muted-foreground">{l.lang}</span>
+                <ExternalLinkIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="max-w-[68ch] leading-relaxed">
+          Some leveling bots can import a MEE6 leaderboard for you. See the{" "}
+          <Link href="/mee6-plugin-replacements/essentials/leveling" className="text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">leveling alternatives</Link>.
+        </p>
+      </Split>
       <Cta />
-    </>
+    </Page>
   );
 }

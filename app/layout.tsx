@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
-import { ButtonLink, JsonLd } from "@/components/bits";
+import { JsonLd } from "@/components/bits";
 import MobileNav from "@/components/MobileNav";
-import SpaceBackground from "@/components/SpaceBackground";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { SITE } from "@/lib/data";
 import "./globals.css";
+
+const font = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" });
 
 const description =
   "MEE6 charges €12 a month for most of its plugins. Find free and fairer Discord bots for leveling, moderation, welcome messages, tickets, reaction roles and more, compared feature by feature.";
@@ -42,23 +42,23 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfcfc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1114" },
   ],
 };
 
 const links = [
   { href: "/all-in-one-replacements", label: "All-in-one bots" },
-  { href: "/mee6-plugin-replacements", label: "By feature" },
+  { href: "/mee6-plugin-replacements", label: "Plugins" },
   { href: "/resources-and-help-for-transitioning", label: "Moving over" },
+  { href: "/suggest", label: "Suggest a bot" },
   { href: SITE.discord, label: "Discord" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={font.variable}>
       <body className="flex min-h-svh flex-col">
-        <SpaceBackground />
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -75,42 +75,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <header className="sticky top-0 z-40 border-b bg-background/95 supports-[backdrop-filter]:bg-background/80 supports-[backdrop-filter]:backdrop-blur-md">
+        <header className="sticky top-0 z-40 border-b bg-background">
           <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-6 px-5">
             <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="" width={28} height={28} className="size-7" />
+              <img src="/logo.png" alt="" width={24} height={24} className="size-6" />
               Alternatives to MEE6
             </Link>
-            <nav aria-label="Main" className="ml-auto hidden items-center gap-1 md:flex">
+            <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-sm text-muted-foreground md:flex">
               {links.map((l) => (
-                <Button
-                  key={l.href}
-                  variant="ghost"
-                  className="text-muted-foreground hover:text-foreground"
-                  nativeButton={false}
-                  render={<Link href={l.href} />}
-                >
+                <Link key={l.href} href={l.href} className="py-2 transition-colors hover:text-foreground">
                   {l.label}
-                </Button>
+                </Link>
               ))}
-              <ButtonLink href="/suggest" className="ml-2">Suggest a bot</ButtonLink>
             </nav>
             <div className="ml-auto md:hidden">
               <MobileNav links={links} />
             </div>
           </div>
         </header>
-        <main id="main" className="flex-1 overflow-x-clip">{children}</main>
-        <footer className="mt-8">
-          <Separator />
-          <div className="mx-auto flex w-full max-w-5xl flex-wrap justify-between gap-8 px-5 py-10 text-sm text-muted-foreground">
-            <p className="m-0 max-w-[46ch]">
+        <main id="main" className="flex-1">{children}</main>
+        <footer className="mt-20 border-t">
+          <div className="mx-auto flex w-full max-w-5xl flex-wrap justify-between gap-x-12 gap-y-6 px-5 py-8 text-sm text-muted-foreground">
+            <p className="max-w-[60ch]">
               An independent, community-run list. Not affiliated with MEE6 or any bot listed here. Prices change, so check a bot&apos;s
               own site before you pay for anything.
             </p>
             <nav aria-label="Footer" className="flex flex-wrap gap-5">
-              <Link className="hover:text-foreground" href="/suggest">Suggest a bot</Link>
               <a className="hover:text-foreground" href={SITE.discord}>Discord</a>
               <a className="hover:text-foreground" href={SITE.repo}>GitHub</a>
               <a className="hover:text-foreground" href="/llms.txt">llms.txt</a>

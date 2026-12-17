@@ -17,7 +17,7 @@ export default function MobileNav({ links }: { links: { href: string; label: str
           <SheetTitle>Menu</SheetTitle>
         </SheetHeader>
         <nav aria-label="Main" className="grid gap-1 px-2">
-          {[...links, { href: "/suggest", label: "Suggest a bot" }].map((l) => (
+          {links.map((l) => (
             <Button
               key={l.href}
               variant="ghost"

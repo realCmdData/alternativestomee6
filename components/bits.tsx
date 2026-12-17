@@ -58,29 +58,21 @@ export const Logo = ({ src, name, size = 48, className }: { src?: string; name: 
     </span>
   );
 
-// The price as a headline ("Free") with the paid tiers under it.
-export function Price({ price, avoid, size = "lg", align = "start" }: { price: string; avoid?: boolean; size?: "lg" | "md"; align?: "start" | "end" }) {
+// "Free" up front, the paid tiers after it.
+export function Price({ price, avoid }: { price: string; avoid?: boolean }) {
   const p = splitPrice(price);
   return (
-    <div className={cn("grid gap-1", align === "end" ? "justify-items-end text-right" : "justify-items-start")}>
-      <span
-        className={cn(
-          "font-heading leading-none font-bold tracking-tight whitespace-nowrap",
-          size === "lg" ? "text-3xl sm:text-4xl" : "text-2xl",
-          avoid ? "text-pay" : p.free ? "text-free" : "text-foreground",
-        )}
-      >
-        {p.main}
-      </span>
-      {p.details.length > 0 && <span data-slot="price-more" className="max-w-[26ch] text-sm text-muted-foreground">{p.details.join(" · ")}</span>}
-    </div>
+    <p className="text-sm text-muted-foreground">
+      <b className={cn("font-semibold", avoid ? "text-pay" : p.free ? "text-free" : "text-foreground")}>{p.main}</b>
+      {p.details.length > 0 && <> · {p.details.join(" · ")}</>}
+    </p>
   );
 }
 
 // Visible breadcrumbs plus the matching BreadcrumbList structured data for search engines.
 export function Crumbs({ items, path }: { items: { href?: string; label: string }[]; path: string }) {
   return (
-    <Breadcrumb className="pt-10">
+    <Breadcrumb className="pt-8 pb-6">
       <JsonLd data={crumbLd(items, path)} />
       <BreadcrumbList>
         {items.map((c, i) => (
@@ -96,12 +88,35 @@ export function Crumbs({ items, path }: { items: { href?: string; label: string 
   );
 }
 
+export const Page = ({ children }: { children: React.ReactNode }) => <div className="mx-auto w-full max-w-5xl px-5">{children}</div>;
+
 // Page title block: h1 with an optional intro line.
 export const PageHead = ({ title, children }: { title: React.ReactNode; children?: React.ReactNode }) => (
-  <header className="pt-5 pb-10">
-    <h1 className="text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl">{title}</h1>
-    {children && <div className="mt-4 max-w-[46ch] text-lg text-muted-foreground sm:text-xl">{children}</div>}
+  <header>
+    <h1 className="text-3xl leading-[1.1] font-bold tracking-tight">{title}</h1>
+    {children && <div className="mt-3 max-w-[52ch] text-muted-foreground">{children}</div>}
   </header>
+);
+
+// The layout every page shares: what this is on the left, the answers on the right.
+// On phones `after` drops below the content, so the answers come first.
+export const Split = ({ head, after, children }: { head: React.ReactNode; after?: React.ReactNode; children: React.ReactNode }) => (
+  <div className="grid gap-x-12 gap-y-8 md:grid-cols-[14rem_minmax(0,1fr)] md:grid-rows-[auto_1fr]">
+    <div>{head}</div>
+    <div className="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1">{children}</div>
+    {after && <div className="self-start md:sticky md:top-22 md:col-start-1 md:row-start-2">{after}</div>}
+  </div>
+);
+
+export const SideNav = ({ title, links }: { title: string; links: { href: string; label: string }[] }) => (
+  <nav aria-label={title}>
+    <h2 className="mb-1 text-sm font-semibold">{title}</h2>
+    <ul className="text-sm text-muted-foreground">
+      {links.map((l) => (
+        <li key={l.href}><Link href={l.href} className="block py-1.5 transition-colors hover:text-foreground">{l.label}</Link></li>
+      ))}
+    </ul>
+  </nav>
 );
 
 export const JsonLd = ({ data }: { data: object }) => (
