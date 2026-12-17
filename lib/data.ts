@@ -1,5 +1,3 @@
-import raw from "../content/data.json";
-
 export type Shot = { src: string; alt: string };
 export type Entry = {
   id: string;
@@ -48,14 +46,12 @@ export const SITE = {
   repo: `https://github.com/${process.env.GITHUB_REPO ?? "realCmdData/alternativestomee6-web"}`,
 };
 
-export const data = raw as SiteData;
-
-export const premiumCount = data.features.filter((f) => f.mee6.premium && !f.mee6.price).length;
+export const premiumCount = (data: SiteData) => data.features.filter((f) => f.mee6.premium && !f.mee6.price).length;
 
 export const featurePath = (f: Pick<Feature, "slug" | "section">) =>
   `/mee6-plugin-replacements/${f.section ? `${f.section}/` : ""}${f.slug}`;
 
-export const featuresIn = (section: SectionSlug | null) => data.features.filter((f) => f.section === section);
+export const featuresIn = (data: SiteData, section: SectionSlug | null) => data.features.filter((f) => f.section === section);
 
 export function featureDescription(f: Feature) {
   const names = [...new Set(f.entries.filter((e) => e.verdict !== "avoid").map((e) => e.name))];

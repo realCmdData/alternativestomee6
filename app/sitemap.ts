@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
-import { SECTIONS, SITE, data, featurePath } from "@/lib/data";
+import { SECTIONS, SITE, featurePath } from "@/lib/data";
+import { getData } from "@/lib/github";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const data = await getData();
   const paths = [
     "/",
     "/all-in-one-replacements",

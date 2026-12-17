@@ -122,7 +122,7 @@ export default function Dashboard({ initial, sha: initialSha, submissions, who }
       setBaseline(data);
       setPending([]);
       setCloseOnSave([]);
-      setMsg({ kind: "ok", text: "Saved to GitHub. The live site updates in about a minute, once Vercel finishes deploying." });
+      setMsg({ kind: "ok", text: "Saved. Your changes are live." });
     } else setMsg({ kind: "err", text: res.error, list: "problems" in res ? res.problems : undefined });
   }
 
@@ -586,7 +586,7 @@ function SubmissionCard({ s, features, onAccept, onDecline }: { s: OpenSubmissio
     <Card>
       <CardHeader>
         <CardTitle className="text-lg font-semibold">{s.name}</CardTitle>
-        <CardDescription>{new Date(s.createdAt).toLocaleDateString()} · {s.submitter || "anonymous"}</CardDescription>
+        <CardDescription><time dateTime={s.createdAt}>{new Date(s.createdAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</time> · {s.submitter || "anonymous"}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3">
         <p className="text-muted-foreground">

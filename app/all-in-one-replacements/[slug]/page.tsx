@@ -5,15 +5,15 @@ import { ExternalLinkIcon } from "lucide-react";
 import Carousel from "@/components/Carousel";
 import Cta from "@/components/Cta";
 import { ButtonLink, Crumbs, JsonLd, Logo, Page, PageHead, Price, Prose, SideNav, Split } from "@/components/bits";
-import { SITE, data, featurePath } from "@/lib/data";
+import { SITE, featurePath } from "@/lib/data";
+import { getData } from "@/lib/github";
 import { toText } from "@/lib/markdown";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => data.allInOne.map((b) => ({ slug: b.slug }));
+export const generateStaticParams = async () => (await getData()).allInOne.map((b) => ({ slug: b.slug }));
 
 const find = async (params: Promise<{ slug: string }>) => {
   const { slug } = await params;
-  return data.allInOne.find((b) => b.slug === slug);
+  return (await getData()).allInOne.find((b) => b.slug === slug);
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BotPage({ params }: { params: Promise<{ slug: string }> }) {
   const b = await find(params);
   if (!b) notFound();
+  const data = await getData();
   const alsoIn = data.features.filter((f) => f.entries.some((e) => e.name === b.name));
   const path = `/all-in-one-replacements/${b.slug}`;
 

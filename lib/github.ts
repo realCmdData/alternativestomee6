@@ -2,6 +2,8 @@ import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import type { SiteData } from "./data";
 
 // With GITHUB_TOKEN set, the repo is the database: edits become commits, submissions become issues.
@@ -44,6 +46,31 @@ export async function readData(): Promise<{ data: SiteData; sha: string }> {
   }
   const file = await gh(`/contents/${DATA_PATH}?ref=${BRANCH}`);
   return { data: JSON.parse(Buffer.from(file.content, "base64").toString("utf8")), sha: file.sha };
+}
+
+export const CONTENT_TAG = "content";
+
+/** What the public pages show. Saving in /admin refreshes it at once; edits made straight on GitHub show up within 5 minutes. */
+export const getData = cache(
+  TOKEN
+    ? unstable_cache(async () => (await readData()).data, ["content", process.env.VERCEL_GIT_COMMIT_SHA ?? ""], { tags: [CONTENT_TAG], revalidate: 300 })
+    : async () => (await readData()).data,
+);
+
+/** GitHub can serve the old file for a moment after a commit. Wait for the new one so the old one isn't cached again. */
+export async function waitForData(sha: string) {
+  for (let i = 0; i < 6; i++) {
+    if ((await readData().catch(() => null))?.sha === sha) return;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+}
+
+/** An uploaded image, for the time between saving it and the next deployment that includes it. */
+export async function readImage(file: string): Promise<Buffer<ArrayBuffer> | null> {
+  if (!TOKEN) return null;
+  const list: { name: string; sha: string }[] = await gh(`/contents/public/showcase?ref=${BRANCH}`);
+  const found = list.find((f) => f.name === file);
+  return found ? Buffer.from((await gh(`/git/blobs/${found.sha}`)).content, "base64") : null;
 }
 
 /** Stores an image as a git blob now; it becomes part of the next commit. */

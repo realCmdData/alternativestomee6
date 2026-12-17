@@ -5,22 +5,23 @@ import Carousel from "@/components/Carousel";
 import Cta from "@/components/Cta";
 import { ButtonLink, Crumbs, JsonLd, Logo, Page as Shell, PageHead, Price, Prose, SideNav, Split } from "@/components/bits";
 import { Badge } from "@/components/ui/badge";
-import { MORE, SECTIONS, SITE, data, featureDescription, featurePath, featuresIn, type Feature } from "@/lib/data";
+import { MORE, SECTIONS, SITE, featureDescription, featurePath, featuresIn, type Feature, type SiteData } from "@/lib/data";
+import { getData } from "@/lib/github";
 import FeatureList from "@/components/FeatureList";
 
 type Params = Promise<{ path: string[] }>;
 
-export const dynamicParams = false;
-export const generateStaticParams = () => [
+export const generateStaticParams = async () => [
   ...SECTIONS.map((s) => ({ path: [s.slug] })),
-  ...data.features.map((f) => ({ path: featurePath(f).split("/").slice(2) })),
+  ...(await getData()).features.map((f) => ({ path: featurePath(f).split("/").slice(2) })),
 ];
 
 async function resolve(params: Params) {
+  const data = await getData();
   const key = (await params).path.join("/");
   const section = SECTIONS.find((s) => s.slug === key);
   const feature = data.features.find((f) => featurePath(f) === `/mee6-plugin-replacements/${key}`);
-  return { section, feature };
+  return { data, section, feature };
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function Page({ params }: { params: Params }) {
-  const { section, feature } = await resolve(params);
+  const { data, section, feature } = await resolve(params);
   if (section) {
     const path = `/mee6-plugin-replacements/${section.slug}`;
     return (
@@ -58,17 +59,17 @@ export default async function Page({ params }: { params: Params }) {
             />
           }
         >
-          <FeatureList section={section.slug} />
+          <FeatureList data={data} section={section.slug} />
         </Split>
         <Cta />
       </Shell>
     );
   }
   if (!feature) notFound();
-  return <FeaturePage f={feature} />;
+  return <FeaturePage data={data} f={feature} />;
 }
 
-function FeaturePage({ f }: { f: Feature }) {
+function FeaturePage({ data, f }: { data: SiteData; f: Feature }) {
   const sec = SECTIONS.find((s) => s.slug === f.section);
   const recommended = f.entries.filter((e) => e.verdict !== "avoid");
   const path = featurePath(f);
@@ -128,7 +129,7 @@ function FeaturePage({ f }: { f: Feature }) {
             <SideNav
               title={sec ? `More in ${sec.title}` : MORE.title}
               links={[
-                ...featuresIn(f.section).filter((o) => o !== f).map((o) => ({ href: featurePath(o), label: o.title })),
+                ...featuresIn(data, f.section).filter((o) => o !== f).map((o) => ({ href: featurePath(o), label: o.title })),
                 { href: "/mee6-plugin-replacements", label: "All plugins" },
               ]}
             />

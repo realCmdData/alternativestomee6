@@ -3,7 +3,8 @@ import { Crumbs, Page, PageHead } from "@/components/bits";
 import Cta from "@/components/Cta";
 import { pluginGroups } from "@/components/FeatureList";
 import Finder from "@/components/Finder";
-import { data, premiumCount } from "@/lib/data";
+import { premiumCount } from "@/lib/data";
+import { getData } from "@/lib/github";
 
 export const metadata: Metadata = {
   title: "MEE6 plugin replacements, feature by feature",
@@ -12,16 +13,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/mee6-plugin-replacements" },
 };
 
-export default function PluginIndex() {
+export default async function PluginIndex() {
+  const data = await getData();
   return (
     <Page>
       <Crumbs path="/mee6-plugin-replacements" items={[{ href: "/", label: "Home" }, { label: "Plugins" }]} />
       <PageHead title="MEE6 plugin replacements">
-        Bots that replace one MEE6 plugin each, sometimes several per plugin. {premiumCount} of these {data.features.length} plugins are
+        Bots that replace one MEE6 plugin each, sometimes several per plugin. {premiumCount(data)} of these {data.features.length} plugins are
         Premium only on MEE6.
       </PageHead>
       <div className="mt-6">
-        <Finder groups={pluginGroups} placeholder={`Search ${data.features.length} plugins`} />
+        <Finder groups={pluginGroups(data)} placeholder={`Search ${data.features.length} plugins`} />
       </div>
       <Cta />
     </Page>

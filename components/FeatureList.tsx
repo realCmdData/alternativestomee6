@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo, Price } from "./bits";
 import type { Group } from "./Finder";
-import { MORE, SECTIONS, data, featurePath, featuresIn, type Bot, type Feature, type SectionSlug } from "@/lib/data";
+import { MORE, SECTIONS, featurePath, featuresIn, type Bot, type Feature, type SectionSlug, type SiteData } from "@/lib/data";
 import { splitPrice } from "@/lib/price";
 import { searchText } from "@/lib/search";
 
@@ -54,24 +54,27 @@ const BotRow = ({ b }: { b: Bot }) => (
   </Link>
 );
 
-export const botGroup = (blurb: React.ReactNode): Group => ({
+export const botGroup = (data: SiteData, blurb: React.ReactNode): Group => ({
   title: "All-in-one bots",
   blurb,
   items: data.allInOne.map((b) => ({ href: `/all-in-one-replacements/${b.slug}`, text: searchText(b.name, "all-in-one"), row: <BotRow b={b} /> })),
 });
 
-const pluginGroup = (title: string, blurb: string, section: SectionSlug | null): Group => ({
+const pluginGroup = (data: SiteData, title: string, blurb: string, section: SectionSlug | null): Group => ({
   title,
   blurb,
-  items: featuresIn(section).map((f) => ({
+  items: featuresIn(data, section).map((f) => ({
     href: featurePath(f),
     text: searchText(f.slug, f.title, ...picksOf(f).map((e) => e.name)),
     row: <FeatureRow f={f} />,
   })),
 });
 
-export const pluginGroups = [...SECTIONS.map((s) => pluginGroup(s.title, s.blurb, s.slug)), pluginGroup(MORE.title, MORE.blurb, null)];
+export const pluginGroups = (data: SiteData) => [
+  ...SECTIONS.map((s) => pluginGroup(data, s.title, s.blurb, s.slug)),
+  pluginGroup(data, MORE.title, MORE.blurb, null),
+];
 
-export default function FeatureList({ section }: { section: SectionSlug }) {
-  return <ul className="divide-y border-y">{featuresIn(section).map((f) => <li key={f.slug}><FeatureRow f={f} /></li>)}</ul>;
+export default function FeatureList({ data, section }: { data: SiteData; section: SectionSlug }) {
+  return <ul className="divide-y border-y">{featuresIn(data, section).map((f) => <li key={f.slug}><FeatureRow f={f} /></li>)}</ul>;
 }

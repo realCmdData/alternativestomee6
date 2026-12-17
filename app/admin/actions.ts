@@ -1,7 +1,8 @@
 "use server";
+import { updateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import type { SiteData } from "@/lib/data";
-import { ConflictError, closeSubmission, commitData, readData, uploadImage } from "@/lib/github";
+import { CONTENT_TAG, ConflictError, closeSubmission, commitData, readData, uploadImage, waitForData } from "@/lib/github";
 import { validate } from "@/lib/validate";
 
 type Pending = { repoPath: string; blob: string };
@@ -15,6 +16,8 @@ export async function save(data: SiteData, sha: string, images: Pending[], summa
   const keep = images.filter((i) => /^public\/showcase\/[\w.-]+$/.test(i.repoPath) && used.has(i.repoPath.slice(6)));
   try {
     const newSha = await commitData({ data, expectedSha: sha, images: keep, message: `${summary.slice(0, 200)}\n\nEdited by ${who} in the admin dashboard.` });
+    await waitForData(newSha);
+    updateTag(CONTENT_TAG);
     for (const n of closeIssues) await closeSubmission(n, "Thanks! This is now on the site.", true).catch(console.error);
     return { ok: true, sha: newSha };
   } catch (e) {

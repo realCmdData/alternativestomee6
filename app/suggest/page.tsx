@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Crumbs, Page, PageHead, Split } from "@/components/bits";
-import { data } from "@/lib/data";
+import { getData } from "@/lib/github";
 import SuggestForm from "./SuggestForm";
 
 export const metadata: Metadata = {
@@ -9,14 +9,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/suggest" },
 };
 
-const options = [
-  { value: "all-in-one", label: "All of MEE6 (all-in-one bot)" },
-  ...data.features.map((f) => ({ value: f.slug, label: f.title })),
-  { value: "other", label: "Something else" },
-];
-
 export default async function Suggest({ searchParams }: { searchParams: Promise<{ feature?: string }> }) {
   const { feature } = await searchParams;
+  const options = [
+    { value: "all-in-one", label: "All of MEE6 (all-in-one bot)" },
+    ...(await getData()).features.map((f) => ({ value: f.slug, label: f.title })),
+    { value: "other", label: "Something else" },
+  ];
   return (
     <Page>
       <Crumbs path="/suggest" items={[{ href: "/", label: "Home" }, { label: "Suggest a bot" }]} />

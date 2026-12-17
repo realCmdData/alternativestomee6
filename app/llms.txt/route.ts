@@ -1,9 +1,11 @@
-import { SECTIONS, SITE, data, featureDescription, featurePath } from "@/lib/data";
+import { SECTIONS, SITE, featureDescription, featurePath } from "@/lib/data";
+import { getData } from "@/lib/github";
 
 export const dynamic = "force-static";
 
 // Plain-text index for AI assistants, kept from the GitBook days.
-export function GET() {
+export async function GET() {
+  const data = await getData();
   const lines = [
     `# ${SITE.name}`,
     "",

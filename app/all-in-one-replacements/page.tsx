@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink, Crumbs, Logo, Page, PageHead, Price, Prose } from "@/components/bits";
 import Cta from "@/components/Cta";
-import { data } from "@/lib/data";
+import { getData } from "@/lib/github";
 
-export const metadata: Metadata = {
+export const generateMetadata = async (): Promise<Metadata> => ({
   title: "All-in-one MEE6 replacements",
-  description: `Bots that replace MEE6 entirely: ${data.allInOne.map((b) => b.name).join(", ")}. What each is best at, who it suits, and what it costs.`,
+  description: `Bots that replace MEE6 entirely: ${(await getData()).allInOne.map((b) => b.name).join(", ")}. What each is best at, who it suits, and what it costs.`,
   alternates: { canonical: "/all-in-one-replacements" },
-};
+});
 
-export default function AllInOne() {
+export default async function AllInOne() {
+  const data = await getData();
   return (
     <Page>
       <Crumbs path="/all-in-one-replacements" items={[{ href: "/", label: "Home" }, { label: "All-in-one bots" }]} />

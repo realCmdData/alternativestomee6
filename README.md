@@ -56,7 +56,7 @@ Know a bot that belongs here? Use the [suggestion form](https://alternativestome
 The site is a [Next.js](https://nextjs.org) app hosted on [Vercel](https://vercel.com), built with [shadcn/ui](https://ui.shadcn.com) components and Tailwind CSS. There's no database: all content lives in [`content/data.json`](content/data.json) and showcase images in [`public/showcase`](public/showcase).
 
 - **Public pages** are generated statically at build time, so they load fast and rank well. Old GitBook URLs, including the `.md` versions, still work.
-- **The admin dashboard** at `/admin` lets approved GitHub users add, edit, reorder and remove alternatives and upload carousel images. Saving creates a single commit on `main`, and Vercel redeploys in about a minute.
+- **The admin dashboard** at `/admin` lets approved GitHub users add, edit, reorder and remove alternatives and upload carousel images. Saving creates a single commit on `main` and the live site shows it right away, without a redeploy. Content edited straight on GitHub shows up within 5 minutes.
 - **Suggestions** from the public form become GitHub issues. The dashboard lists them, and one click turns a suggestion into a draft entry. Publishing it closes the issue. Declining closes it too, with an optional reason posted as a comment.
 - **SEO**: per-page titles and descriptions that also feed the Open Graph and Twitter tags, canonical URLs, a sitemap, `robots.txt`, JSON-LD (`Organization`, `WebSite`, `BreadcrumbList`, `ItemList` and `SoftwareApplication`), a favicon and web app manifest, and an [`llms.txt`](https://alternativestomee6.com/llms.txt) index for AI assistants.
 
