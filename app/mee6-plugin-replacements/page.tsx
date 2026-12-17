@@ -7,9 +7,9 @@ import { premiumCount } from "@/lib/data";
 import { getData } from "@/lib/github";
 
 export const metadata: Metadata = {
-  title: "MEE6 plugin replacements, feature by feature",
+  title: "MEE6 plugin replacements",
   description:
-    "Every MEE6 plugin and the free or cheaper Discord bots that replace it: leveling, moderation, welcome messages, reaction roles, tickets, polls, music and more.",
+    "Replace MEE6 one plugin at a time with free or cheaper Discord bots for leveling, moderation, welcome messages, tickets, polls, music and more.",
   alternates: { canonical: "/mee6-plugin-replacements" },
 };
 

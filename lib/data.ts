@@ -41,6 +41,8 @@ export const MORE = { title: "More plugins", blurb: "Everything else MEE6 offers
 
 export const SITE = {
   name: "Alternatives to MEE6",
+  description:
+    "MEE6 charges €12 a month for most of its plugins. Find Discord bots that do leveling, moderation, tickets and reaction roles for free or for less.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://alternativestomee6.com",
   discord: "https://discord.gg/CGDxnTQSTj",
   repo: `https://github.com/${process.env.GITHUB_REPO ?? "realCmdData/alternativestomee6"}`,
@@ -53,10 +55,14 @@ export const featurePath = (f: Pick<Feature, "slug" | "section">) =>
 
 export const featuresIn = (data: SiteData, section: SectionSlug | null) => data.features.filter((f) => f.section === section);
 
+// en-GB leaves out the comma before "and", like the rest of the site.
+export const listNames = (names: string[]) => new Intl.ListFormat("en-GB").format(names);
+
 export function featureDescription(f: Feature) {
   const names = [...new Set(f.entries.filter((e) => e.verdict !== "avoid").map((e) => e.name))];
-  const lead = f.mee6.premium ? `MEE6 charges for ${f.title}.` : `Better options than MEE6's ${f.title} plugin.`;
-  if (!names.length) return `${lead} We're still choosing alternatives to recommend.`;
-  return `${lead} Free and cheaper alternatives we've tested: ${names.join(", ")}.`;
+  if (!names.length) return `We haven't picked a replacement for MEE6's ${f.title} plugin yet. If you know a good bot for it, suggest it.`;
+  return f.mee6.premium
+    ? `MEE6 charges for ${f.title}. ${listNames(names)} can do it for free or for less. Read our opinion and check prices.`
+    : `${listNames(names)} can replace MEE6's ${f.title} plugin. Read our opinion and check prices.`;
 }
 

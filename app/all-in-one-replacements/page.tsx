@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink, Crumbs, Logo, Page, PageHead, Price, Prose } from "@/components/bits";
 import Cta from "@/components/Cta";
+import { listNames } from "@/lib/data";
 import { getData } from "@/lib/github";
 
 export const generateMetadata = async (): Promise<Metadata> => ({
   title: "All-in-one MEE6 replacements",
-  description: `Bots that replace MEE6 entirely: ${(await getData()).allInOne.map((b) => b.name).join(", ")}. What each is best at, who it suits, and what it costs.`,
+  description: `${listNames((await getData()).allInOne.map((b) => b.name))} each cover most of what MEE6 does. Compare what they're good at and what they cost.`,
   alternates: { canonical: "/all-in-one-replacements" },
 });
 

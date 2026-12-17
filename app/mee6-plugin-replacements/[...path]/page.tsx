@@ -5,7 +5,7 @@ import Carousel from "@/components/Carousel";
 import Cta from "@/components/Cta";
 import { ButtonLink, Crumbs, JsonLd, Logo, Page as Shell, PageHead, Price, Prose, SideNav, Split } from "@/components/bits";
 import { Badge } from "@/components/ui/badge";
-import { MORE, SECTIONS, SITE, featureDescription, featurePath, featuresIn, type Feature, type SiteData } from "@/lib/data";
+import { MORE, SECTIONS, SITE, featureDescription, featurePath, featuresIn, listNames, type Feature, type SiteData } from "@/lib/data";
 import { getData } from "@/lib/github";
 import FeatureList from "@/components/FeatureList";
 
@@ -25,16 +25,16 @@ async function resolve(params: Params) {
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { section, feature } = await resolve(params);
+  const { data, section, feature } = await resolve(params);
   if (section)
     return {
-      title: `${section.title}: MEE6 plugin replacements`,
-      description: `${section.blurb} Free and cheaper alternatives to MEE6's ${section.title.toLowerCase()} plugins.`,
+      title: { absolute: `${section.title}: MEE6 plugin replacements` },
+      description: `Free and cheaper alternatives to these MEE6 plugins: ${listNames(featuresIn(data, section.slug).map((f) => f.title))}.`,
       alternates: { canonical: `/mee6-plugin-replacements/${section.slug}` },
     };
   if (!feature) return {};
   return {
-    title: `Best free alternatives to MEE6 ${feature.title}`,
+    title: { absolute: `Free alternatives to MEE6 ${feature.title}` },
     description: featureDescription(feature),
     alternates: { canonical: featurePath(feature) },
   };

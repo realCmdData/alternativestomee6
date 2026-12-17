@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Alternatives to MEE6: free Discord bots that do it better";
+export const alt = "Alternatives to MEE6: free Discord bots, plugin by plugin";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

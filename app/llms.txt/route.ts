@@ -9,7 +9,7 @@ export async function GET() {
   const lines = [
     `# ${SITE.name}`,
     "",
-    "> Free and fairer Discord bots that replace MEE6, as a whole or one plugin at a time.",
+    `> ${SITE.description}`,
     "",
     "## All-in-one replacements",
     ...data.allInOne.map((b) => `- [${b.name}](${SITE.url}/all-in-one-replacements/${b.slug}): ${b.tagline} Price: ${b.price}.`),

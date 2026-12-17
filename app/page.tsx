@@ -36,7 +36,7 @@ export default async function Home() {
           "@type": "WebSite",
           name: SITE.name,
           url: SITE.url,
-          description: "Free and fairer alternatives to MEE6 for Discord servers, organized by feature.",
+          description: SITE.description,
         }}
       />
       <header className="pt-8 pb-6 sm:pt-10">

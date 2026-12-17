@@ -9,13 +9,10 @@ import "./globals.css";
 
 const font = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" });
 
-const description =
-  "MEE6 charges €12 a month for most of its plugins. Find free and fairer Discord bots for leveling, moderation, welcome messages, tickets, reaction roles and more, compared feature by feature.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "Alternatives to MEE6: free Discord bots that do it better", template: "%s · Alternatives to MEE6" },
-  description,
+  title: { default: "Alternatives to MEE6: free Discord bots, plugin by plugin", template: "%s · Alternatives to MEE6" },
+  description: SITE.description,
   applicationName: SITE.name,
   keywords: [
     "MEE6 alternative",

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.name,
     short_name: "MEE6 alternatives",
-    description: "Free and fairer alternatives to MEE6 for Discord servers.",
+    description: SITE.description,
     start_url: "/",
     display: "browser",
     background_color: "#0e1114",

@@ -22,3 +22,9 @@ export function toHtml(md: string) {
 }
 
 export const toText = (md: string) => md.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*+/g, "");
+
+// Plain text for search results, cut between words.
+export function excerpt(md: string, max = 160) {
+  const text = toText(md).replace(/\s+/g, " ").trim();
+  return text.length <= max ? text : text.slice(0, text.lastIndexOf(" ", max - 1)).replace(/[\s,.;:]+$/, "") + "…";
+}

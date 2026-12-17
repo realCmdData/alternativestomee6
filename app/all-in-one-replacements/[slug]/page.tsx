@@ -7,7 +7,7 @@ import Cta from "@/components/Cta";
 import { ButtonLink, Crumbs, JsonLd, Logo, Page, PageHead, Price, Prose, SideNav, Split } from "@/components/bits";
 import { SITE, featurePath } from "@/lib/data";
 import { getData } from "@/lib/github";
-import { toText } from "@/lib/markdown";
+import { excerpt, toText } from "@/lib/markdown";
 
 export const generateStaticParams = async () => (await getData()).allInOne.map((b) => ({ slug: b.slug }));
 
@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const b = await find(params);
   if (!b) return {};
   return {
-    title: `${b.name} review: an all-in-one MEE6 alternative`,
-    description: `${b.tagline} ${toText(b.bestFor)}`.slice(0, 300),
+    title: { absolute: `${b.name} review: an all-in-one MEE6 alternative` },
+    description: excerpt(`${b.tagline} ${b.bestFor}`),
     alternates: { canonical: `/all-in-one-replacements/${b.slug}` },
   };
 }

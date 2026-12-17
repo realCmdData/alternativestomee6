@@ -1,7 +1,7 @@
 {
   "name": "alternativestomee6",
   "version": "1.0.0",
-  "description": "Free and fair alternatives to MEE6 for Discord servers.",
+  "description": "Discord bots that replace MEE6 for free or for less.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

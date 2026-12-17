@@ -1,13 +1,19 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { toHtml } from "./markdown.ts";
+import { excerpt, toHtml } from "./markdown.ts";
 import { splitPrice } from "./price.ts";
 import { matches, searchText } from "./search.ts";
 import { validate } from "./validate.ts";
 import { FIT, MAX, place, zoomAt } from "./zoom.ts";
 
 const data = JSON.parse(readFileSync(new URL("../content/data.json", import.meta.url), "utf8"));
+
+test("excerpts fit the limit and never cut a word", () => {
+  assert.equal(excerpt("One **bold**\n\nline."), "One bold line.");
+  assert.equal(excerpt("Fast, simple and free", 14), "Fast, simple…");
+  assert.equal(excerpt("Fast, simple and free", 6), "Fast…");
+});
 
 test("shipped content passes validation", () => {
   assert.deepEqual(validate(data), []);

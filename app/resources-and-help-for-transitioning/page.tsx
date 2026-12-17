@@ -5,8 +5,8 @@ import { Crumbs, Page, PageHead, Split } from "@/components/bits";
 import Cta from "@/components/Cta";
 
 export const metadata: Metadata = {
-  title: "Moving off MEE6: export your levels and switch bots",
-  description: "Tools for exporting your MEE6 leveling data to another bot, plus where to get help switching your Discord server away from MEE6.",
+  title: "Moving off MEE6: export your levels",
+  description: "Export your members' levels from MEE6, move them to another Discord bot, and find out where to get help with the switch.",
   alternates: { canonical: "/resources-and-help-for-transitioning" },
 };
 
