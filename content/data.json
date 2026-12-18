@@ -64,6 +64,17 @@
         }
       ],
       "logo": "/showcase/maki-logo-8b5036.webp"
+    },
+    {
+      "slug": "vexa",
+      "name": "VEXA",
+      "url": "https://vexa.sites.tab.bot/",
+      "price": "Pro $6.99/mo · 7-day trial",
+      "tagline": "Run moderation, welcome messages, custom commands and private support tickets under your own bot’s name and avatar.",
+      "overview": "Submitted by VEXA’s founder. Instead of inviting a shared bot, you sign in with Discord and connect a bot you create in the Discord Developer Portal. You keep the Discord application and VEXA hosts the bot.",
+      "bestFor": "Servers that want members to see the same custom bot on welcome messages and support tickets. Setup takes more than an invite link, and there’s no permanent free plan.",
+      "pricing": "Pro includes hosting for one bot. The 7-day trial requires a payment method and renews at $6.99 a month unless canceled. The free [dashboard demo](https://vexa.sites.tab.bot/demo) simulates a server without signing you in or running a bot.",
+      "images": []
     }
   ],
   "features": [
