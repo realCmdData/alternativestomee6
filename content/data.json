@@ -233,7 +233,7 @@
           "id": "lurkr",
           "name": "Lurkr",
           "url": "https://lurkr.gg/",
-          "logo": "/logos/lurkr.webp",
+          "logo": "/showcase/lurkr-logo-89994f.webp",
           "price": "Free · $1/mo personal · $5/mo server",
           "body": "Full disclosure: I, the editor of this site, co-own Lurkr. I've tried to keep this as unbiased as I can.\n\nLurkr aims to replace MEE6 leveling completely, with more customization, integrity and support. No Text To Speech [featured it back when it was called Pepe Manager](https://youtu.be/uEHGNx3idFM). You can import your server's MEE6 leaderboard and pick up where you left off. Multipliers let you change how fast people level per role, per channel or across the whole server. There's a full web dashboard and leaderboard, practically unlimited role rewards, and more automation on top. Newly added features include full customization of the XP leveling curve and formula, a maximum level cap of 10,000, conditional level messages and so much more!\n\nWith that much customization, no two Lurkr servers level the same way. And if you're not happy, your data isn't held hostage: you can export your whole leaderboard from the dashboard in one click.\n\nPersonal Premium is $1 a month and just supports the bot. Server Premium is $5 a month and raises many of the configuration limits.",
           "images": [
