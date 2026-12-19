@@ -25,6 +25,39 @@
       "images": []
     },
     {
+      "slug": "cakey-bot",
+      "name": "Cakey Bot",
+      "url": "https://cakey.bot",
+      "price": "Free · $5-$10/mo",
+      "tagline": "Wide feature list, tight free caps.",
+      "overview": "Cakey covers most of what MEE6 does: leveling with XP import from other bots, music from many services, auto responders, tickets with transcripts, auto moderation, logging, giveaways, an economy and social feeds. It also adds web forms and AI chat and image tools. Its status page counts about 33,000 servers.\n\nThe cost is sprawl and caps. The dashboard has a lot to learn, and the free plan limits the music queue to 50 songs, auto responders to 100 and AI chat to 20 requests a month. Custom branding costs the most, and a custom bot with over 10,000 users needs extra Discord verification.",
+      "bestFor": "We recommend it to small and mid-size servers that want leveling, music and tickets from one bot. Most of them will never hit the free caps. We wouldn't pick it for heavy AI use, since those requests are metered, or for a server that wants a lean bot with few settings.",
+      "pricing": "Free works on unlimited servers. Paid plans mostly sell higher limits, plus a few locked features: 24/7 music, Reddit feeds, ticket auto-transcripts and custom embeds in auto responders.\n\nServer Premium is $4.99/mo per server, and each extra server needs its own plan. Custom Bot is $9.99/mo and covers up to 10 servers. ",
+      "images": [
+        {
+          "src": "/showcase/cakey-bot-acebfe.webp",
+          "alt": "Cakey rank card showing rank 2, level 10 and an XP bar"
+        },
+        {
+          "src": "/showcase/cakey-bot-9f7ef7.webp",
+          "alt": "Cakey dashboard page listing auto responders with an add button."
+        },
+        {
+          "src": "/showcase/cakey-bot-67ccd4.webp",
+          "alt": "Cakey's rank card editor with layers panel and a custom background"
+        },
+        {
+          "src": "/showcase/cakey-bot-bf7aa5.webp",
+          "alt": "Cakey leveling leaderboard listing seven members by level"
+        },
+        {
+          "src": "/showcase/cakey-bot-d05bea.webp",
+          "alt": "Cakey's Update Auto Response form with flags, a Custom Embed field and a message editor."
+        }
+      ],
+      "logo": "/showcase/cakey-bot-logo-892fe2.webp"
+    },
+    {
       "slug": "atlas",
       "name": "Atlas",
       "url": "https://atlas.bot/",
