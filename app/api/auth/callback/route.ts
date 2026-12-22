@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, STATE_COOKIE, SUGGESTER_COOKIE, WEEK, cookieOpts, isAllowed, sign } from "@/lib/auth";
 
+const HOUR = 60 * 60;
+
 export async function GET(req: NextRequest) {
   const expected = req.cookies.get(STATE_COOKIE)?.value;
   const [, next, feature] = expected?.split(".") ?? [];
@@ -37,12 +39,12 @@ export async function GET(req: NextRequest) {
   if (!user?.login) return back("github");
   if (suggesting) {
     const res = back();
-    res.cookies.set(SUGGESTER_COOKIE, sign(user.login), { ...cookieOpts, maxAge: 60 * 60 });
+    res.cookies.set(SUGGESTER_COOKIE, sign(SUGGESTER_COOKIE, user.login, HOUR), { ...cookieOpts, maxAge: HOUR });
     return res;
   }
   if (!isAllowed(user.login)) return back("denied");
 
   const res = back();
-  res.cookies.set(SESSION_COOKIE, sign(user.login), { ...cookieOpts, maxAge: WEEK });
+  res.cookies.set(SESSION_COOKIE, sign(SESSION_COOKIE, user.login, WEEK), { ...cookieOpts, maxAge: WEEK });
   return res;
 }

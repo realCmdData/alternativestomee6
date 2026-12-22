@@ -53,7 +53,7 @@ export async function suggest(_: SuggestState, form: FormData): Promise<SuggestS
   if (openSource && !isLink(s.repo)) return { error: "Please add a full https:// link to the source code." };
   // The login comes from the signed cookie, never from the form.
   if (form.get("signedIn") && !form.get("anonymous")) {
-    s.github = signedLogin((await cookies()).get(SUGGESTER_COOKIE)?.value) ?? "";
+    s.github = signedLogin(SUGGESTER_COOKIE, (await cookies()).get(SUGGESTER_COOKIE)?.value) ?? "";
     // Don't quietly send it anonymously: they expect to hear back.
     if (!s.github) return { error: "Your GitHub sign-in expired. Sign in again in a new tab and then send this, or choose to stay anonymous." };
   }
