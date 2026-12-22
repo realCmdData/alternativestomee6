@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 
 export const SESSION_COOKIE = "atm_session";
 export const STATE_COOKIE = "atm_oauth_state";
+// Who is sending a suggestion. Grants nothing: admin access only reads SESSION_COOKIE and checks the allowlist.
+export const SUGGESTER_COOKIE = "atm_suggester";
 const WEEK = 60 * 60 * 24 * 7;
 
 const secret = () => {
@@ -18,7 +20,8 @@ export function sign(login: string) {
   return `${payload}.${mac(payload)}`;
 }
 
-export function verify(token: string | undefined): string | null {
+/** The GitHub login in a token we signed, admin or not. */
+export function signedLogin(token: string | undefined): string | null {
   if (!token) return null;
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return null;
@@ -26,7 +29,12 @@ export function verify(token: string | undefined): string | null {
   const given = Buffer.from(sig);
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null;
   const { login, exp } = JSON.parse(Buffer.from(payload, "base64url").toString());
-  return exp > Date.now() / 1000 && isAllowed(login) ? login : null;
+  return exp > Date.now() / 1000 ? login : null;
+}
+
+export function verify(token: string | undefined) {
+  const login = signedLogin(token);
+  return login && isAllowed(login) ? login : null;
 }
 
 export const isAllowed = (login: string) =>

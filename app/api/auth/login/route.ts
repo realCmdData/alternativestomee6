@@ -5,7 +5,12 @@ import { STATE_COOKIE, cookieOpts } from "@/lib/auth";
 export function GET(req: NextRequest) {
   const clientId = process.env.GITHUB_CLIENT_ID;
   if (!clientId) return new NextResponse("GITHUB_CLIENT_ID is not configured.", { status: 500 });
-  const state = randomBytes(16).toString("hex");
+  let state = randomBytes(16).toString("hex");
+  // Where to go afterwards rides along in the state, which the callback checks against the cookie.
+  if (req.nextUrl.searchParams.get("next") === "suggest") {
+    const feature = req.nextUrl.searchParams.get("feature") ?? "";
+    state += `.suggest.${/^[a-z0-9-]{1,80}$/.test(feature) ? feature : ""}`;
+  }
   const url = new URL("https://github.com/login/oauth/authorize");
   url.searchParams.set("client_id", clientId);
   url.searchParams.set("redirect_uri", `${req.nextUrl.origin}/api/auth/callback`);
