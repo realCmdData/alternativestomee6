@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default async function Suggest({ searchParams }: { searchParams: Promise<{ feature?: string; error?: string }> }) {
   const { feature, error } = await searchParams;
-  const login = signedLogin((await cookies()).get(SUGGESTER_COOKIE)?.value);
+  const login = signedLogin(SUGGESTER_COOKIE, (await cookies()).get(SUGGESTER_COOKIE)?.value);
   const options = [
     { value: "all-in-one", label: "All of MEE6 (all-in-one bot)" },
     ...(await getData()).features.map((f) => ({ value: f.slug, label: f.title })),

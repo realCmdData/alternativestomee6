@@ -1,10 +1,10 @@
 import "server-only";
-import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { readToken, signToken } from "./token";
 
 export const SESSION_COOKIE = "atm_session";
 export const STATE_COOKIE = "atm_oauth_state";
-// Who is sending a suggestion. Grants nothing: admin access only reads SESSION_COOKIE and checks the allowlist.
+// Who is sending a suggestion. Grants no admin access: each token only works for the cookie it was signed for.
 export const SUGGESTER_COOKIE = "atm_suggester";
 const WEEK = 60 * 60 * 24 * 7;
 
@@ -13,27 +13,13 @@ const secret = () => {
   if (!s || s.length < 32) throw new Error("AUTH_SECRET must be set to at least 32 characters.");
   return s;
 };
-const mac = (payload: string) => createHmac("sha256", secret()).update(payload).digest("base64url");
+export const sign = (cookie: string, login: string, seconds: number) => signToken(secret(), cookie, login, seconds);
 
-export function sign(login: string) {
-  const payload = Buffer.from(JSON.stringify({ login, exp: Math.floor(Date.now() / 1000) + WEEK })).toString("base64url");
-  return `${payload}.${mac(payload)}`;
-}
-
-/** The GitHub login in a token we signed, admin or not. */
-export function signedLogin(token: string | undefined): string | null {
-  if (!token) return null;
-  const [payload, sig] = token.split(".");
-  if (!payload || !sig) return null;
-  const expected = Buffer.from(mac(payload));
-  const given = Buffer.from(sig);
-  if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null;
-  const { login, exp } = JSON.parse(Buffer.from(payload, "base64url").toString());
-  return exp > Date.now() / 1000 ? login : null;
-}
+/** The GitHub login in a token we signed for this cookie, admin or not. */
+export const signedLogin = (cookie: string, token: string | undefined) => (token ? readToken(secret(), cookie, token) : null);
 
 export function verify(token: string | undefined) {
-  const login = signedLogin(token);
+  const login = signedLogin(SESSION_COOKIE, token);
   return login && isAllowed(login) ? login : null;
 }
 
