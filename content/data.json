@@ -58,6 +58,35 @@
       "logo": "/showcase/cakey-bot-logo-892fe2.webp"
     },
     {
+      "slug": "mewdeko",
+      "name": "Mewdeko",
+      "url": "https://mewdeko.tech",
+      "price": "Free · $30 custom bot on Ko-fi",
+      "tagline": "Everything unlocked, if you can find your way around it.",
+      "overview": "Mewdeko covers moderation and anti-raid, XP from chat and voice, tickets, forms for ban appeals, giveaways, economy, music, starboard and custom triggers. You can run it from a web dashboard or chat commands, and give it its own look in your server for free.\n\nBreadth is the catch. With 1,750 commands, there's a lot to set up and plenty you'll never touch. AI chat needs your own OpenAI, Groq or Anthropic account, and that provider may bill you. The bot itself runs on donations, so it's only as secure as those are.",
+      "bestFor": "We recommend it to server owners who want to leave MEE6 without swapping one bill for another. It can import XP, level roles and balances from another bot, so check that it takes yours before you remove the old one. If you only want welcomes and a few roles, this is more bot than you need.",
+      "pricing": "Mewdeko is free, and the project says nothing is locked behind payment or votes. There's no premium tier and no trial to run out. The limits we found are ordinary technical ones: welcome cards share 30 uploaded images of up to 8 MB each, while automations have no cap.",
+      "images": [
+        {
+          "src": "/showcase/mewdeko-495532.webp",
+          "alt": "Server leaderboard with member totals and ranked XP levels"
+        },
+        {
+          "src": "/showcase/mewdeko-0d23f5.webp",
+          "alt": "Form builder with a checkbox question and a list of question types"
+        },
+        {
+          "src": "/showcase/mewdeko-4bb16e.webp",
+          "alt": "Settings for the bot's avatar, banner and bio in one server"
+        },
+        {
+          "src": "/showcase/mewdeko-ab297b.webp",
+          "alt": "Community tab of the dashboard with an XP leaderboard and feature toggles"
+        }
+      ],
+      "logo": "/showcase/mewdeko-logo-6ee333.webp"
+    },
+    {
       "slug": "atlas",
       "name": "Atlas",
       "url": "https://atlas.bot/",
