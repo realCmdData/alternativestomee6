@@ -2,8 +2,10 @@
 import Script from "next/script";
 import { startTransition, useActionState, useEffect, useState } from "react";
 import { CircleCheckIcon, TriangleAlertIcon } from "lucide-react";
+import GitHubMark from "@/components/GitHubMark";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
@@ -34,7 +36,42 @@ function YesNo({ name, legend, value, onChange, children }: { name: string; lege
   );
 }
 
-export default function SuggestForm({ options, preset, sitekey }: { options: { value: string; label: string }[]; preset?: string; sitekey?: string }) {
+// Sits at the top of the form: signing in leaves the page, so it has to happen before typing.
+function Identity({ login, failed, preset }: { login: string | null; failed: boolean; preset?: string }) {
+  return (
+    <FieldSet className="gap-3">
+      <FieldLegend variant="label" className="mb-0">Want to hear back?</FieldLegend>
+      {login ? (
+        <>
+          <input type="hidden" name="signedIn" value="yes" />
+          <FieldDescription>Signed in as <b className="text-foreground">@{login}</b>. Your username is shown publicly on the suggestion, and GitHub notifies you when we accept or decline it.</FieldDescription>
+          <Field orientation="horizontal">
+            <Checkbox id="anonymous" name="anonymous" />
+            <FieldLabel htmlFor="anonymous" className="font-normal">Stay anonymous (you won&apos;t be notified)</FieldLabel>
+          </Field>
+        </>
+      ) : (
+        <>
+          {failed && (
+            <Alert variant="destructive" role="alert">
+              <TriangleAlertIcon />
+              <AlertDescription>GitHub didn&apos;t complete the sign-in. Try again, or send it anonymously.</AlertDescription>
+            </Alert>
+          )}
+          <FieldDescription>Sign in with GitHub to be notified when we accept or decline it. Your username is shown publicly on the suggestion. Without signing in you stay anonymous and won&apos;t be notified.</FieldDescription>
+          <div>
+            <Button variant="outline" size="lg" className="h-10 px-4" nativeButton={false} render={<a href={`/api/auth/login?next=suggest${preset ? `&feature=${preset}` : ""}`} />}>
+              <GitHubMark />
+              Sign in with GitHub
+            </Button>
+          </div>
+        </>
+      )}
+    </FieldSet>
+  );
+}
+
+export default function SuggestForm({ options, preset, sitekey, github }: { options: { value: string; label: string }[]; preset?: string; sitekey?: string; github?: { login: string | null; failed: boolean } }) {
   const [state, action, pending] = useActionState<SuggestState, FormData>(suggest, {});
   const [t] = useState(() => Date.now());
   const [affiliated, setAffiliated] = useState("");
@@ -52,7 +89,10 @@ export default function SuggestForm({ options, preset, sitekey }: { options: { v
       <Alert role="status">
         <CircleCheckIcon className="text-free" />
         <AlertTitle>Thanks, we got it.</AlertTitle>
-        <AlertDescription>We review every suggestion, and if it makes the list you&apos;ll see it on the site.</AlertDescription>
+        <AlertDescription>
+          We review every suggestion, and if it makes the list you&apos;ll see it on the site.
+          {state.notify ? " GitHub will notify you when we accept or decline it." : " You sent it anonymously, so we can't tell you the outcome."}
+        </AlertDescription>
       </Alert>
     );
 
@@ -72,6 +112,7 @@ export default function SuggestForm({ options, preset, sitekey }: { options: { v
         <label>Company <input name="company" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <FieldGroup className="gap-6">
+        {github && <Identity {...github} preset={preset} />}
         <Field>
           <FieldLabel htmlFor="name">Bot name</FieldLabel>
           <Input className={big} id="name" name="name" required maxLength={80} autoComplete="off" />
@@ -113,11 +154,6 @@ export default function SuggestForm({ options, preset, sitekey }: { options: { v
             </Field>
           )}
         </YesNo>
-        <Field>
-          <FieldLabel htmlFor="submitter">Your Discord or GitHub username <Optional /></FieldLabel>
-          <Input className={big} id="submitter" name="submitter" maxLength={60} autoComplete="off" />
-          <FieldDescription>Suggestions are posted publicly on our GitHub, so leave this empty if you&apos;d rather stay anonymous.</FieldDescription>
-        </Field>
         {sitekey && (
           <>
             {wantCaptcha && <Script src="https://js.hcaptcha.com/1/api.js" strategy="afterInteractive" />}

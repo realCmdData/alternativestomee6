@@ -1,7 +1,9 @@
 "use server";
+import { cookies } from "next/headers";
+import { SUGGESTER_COOKIE, signedLogin } from "@/lib/auth";
 import { createSubmission } from "@/lib/github";
 
-export type SuggestState = { ok?: boolean; error?: string };
+export type SuggestState = { ok?: boolean; notify?: boolean; error?: string };
 
 const clean = (v: FormDataEntryValue | null, max: number) => String(v ?? "").trim().slice(0, max);
 const isLink = (v: string) => /^https:\/\/[^\s]+\.[^\s]+$/.test(v);
@@ -38,7 +40,7 @@ export async function suggest(_: SuggestState, form: FormData): Promise<SuggestS
     feature: clean(form.get("feature"), 80),
     price: clean(form.get("price"), 120),
     why: clean(form.get("why"), 2000),
-    submitter: clean(form.get("submitter"), 60),
+    github: "",
     affiliated,
     affiliation: affiliated ? clean(form.get("affiliation"), 200) : "",
     openSource,
@@ -49,11 +51,17 @@ export async function suggest(_: SuggestState, form: FormData): Promise<SuggestS
   if (!["yes", "no"].includes(String(form.get("affiliated"))) || !["yes", "no"].includes(String(form.get("openSource"))))
     return { error: "Please answer whether you're connected to the bot and whether it's open source." };
   if (openSource && !isLink(s.repo)) return { error: "Please add a full https:// link to the source code." };
+  // The login comes from the signed cookie, never from the form.
+  if (form.get("signedIn") && !form.get("anonymous")) {
+    s.github = signedLogin((await cookies()).get(SUGGESTER_COOKIE)?.value) ?? "";
+    // Don't quietly send it anonymously: they expect to hear back.
+    if (!s.github) return { error: "Your GitHub sign-in expired. Sign in again in a new tab and then send this, or choose to stay anonymous." };
+  }
   if (!(await captchaOk(clean(form.get("h-captcha-response"), 8000)))) return { error: "Please complete the captcha and send it again." };
 
   try {
     await createSubmission(s);
-    return { ok: true };
+    return { ok: true, notify: !!s.github };
   } catch (e) {
     console.error(e);
     return { error: "Something went wrong on our side. Please try again, or post it in our Discord." };

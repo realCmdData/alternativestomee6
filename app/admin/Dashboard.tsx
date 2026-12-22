@@ -586,7 +586,7 @@ function SubmissionCard({ s, features, onAccept, onDecline }: { s: OpenSubmissio
     <Card>
       <CardHeader>
         <CardTitle className="text-lg font-semibold">{s.name}</CardTitle>
-        <CardDescription><time dateTime={s.createdAt}>{new Date(s.createdAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</time> · {s.submitter || "anonymous"}</CardDescription>
+        <CardDescription><time dateTime={s.createdAt}>{new Date(s.createdAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</time> · {s.github ? `@${s.github}` : s.submitter || "anonymous"}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3">
         <p className="text-muted-foreground">

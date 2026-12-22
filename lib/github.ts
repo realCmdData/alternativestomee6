@@ -5,6 +5,7 @@ import path from "node:path";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import type { SiteData } from "./data";
+import { dataBlock, parseSubmission, type Submission } from "./submission";
 
 // With GITHUB_TOKEN set, the repo is the database: edits become commits, submissions become issues.
 // Without it (local dev), the same calls read and write files on disk.
@@ -127,22 +128,7 @@ export async function commitData(opts: {
 
 /* ---------- Submissions (GitHub issues labelled "submission") ---------- */
 
-export type Submission = {
-  name: string;
-  url: string;
-  feature: string;
-  price: string;
-  why: string;
-  submitter: string;
-  // Added later: older suggestions don't have these.
-  affiliated?: boolean;
-  affiliation?: string;
-  openSource?: boolean;
-  repo?: string;
-};
 export type OpenSubmission = Submission & { number: number; createdAt: string; link: string };
-
-const MARK = "<!-- submission-data ";
 
 export async function createSubmission(s: Submission) {
   const body = [
@@ -150,7 +136,7 @@ export async function createSubmission(s: Submission) {
     `**Website:** ${s.url}`,
     `**Replaces:** ${s.feature}`,
     `**Pricing:** ${s.price || "not given"}`,
-    `**Suggested by:** ${s.submitter || "anonymous"}`,
+    `**Suggested by:** ${s.github ? `@${s.github}` : "anonymous"}`,
     `**Connected to the bot:** ${s.affiliated ? `Yes${s.affiliation ? ` (${s.affiliation})` : ""}` : "No"}`,
     `**Open source:** ${s.openSource ? `Yes, ${s.repo}` : "No"}`,
     "",
@@ -158,7 +144,7 @@ export async function createSubmission(s: Submission) {
     "",
     s.why,
     "",
-    `${MARK}${Buffer.from(JSON.stringify(s)).toString("base64")} -->`,
+    dataBlock(s),
   ].join("\n");
   if (!TOKEN) {
     const list: OpenSubmission[] = JSON.parse(await fs.readFile(LOCAL_SUBS, "utf8").catch(() => "[]"));
@@ -176,14 +162,8 @@ export async function listSubmissions(): Promise<OpenSubmission[]> {
   if (!TOKEN) return JSON.parse(await fs.readFile(LOCAL_SUBS, "utf8").catch(() => "[]"));
   const issues: any[] = await gh("/issues?labels=submission&state=open&per_page=100");
   return issues.flatMap((i) => {
-    const m = (i.body as string | null)?.match(/<!-- submission-data ([A-Za-z0-9+/=]+) -->/);
-    if (!m) return [];
-    try {
-      const s = JSON.parse(Buffer.from(m[1], "base64").toString("utf8")) as Submission;
-      return [{ ...s, number: i.number, createdAt: i.created_at, link: i.html_url }];
-    } catch {
-      return [];
-    }
+    const s = parseSubmission(i.body);
+    return s ? [{ ...s, number: i.number, createdAt: i.created_at, link: i.html_url }] : [];
   });
 }
 
@@ -192,7 +172,9 @@ export async function closeSubmission(number: number, comment: string, accepted:
     const list: OpenSubmission[] = JSON.parse(await fs.readFile(LOCAL_SUBS, "utf8").catch(() => "[]"));
     return fs.writeFile(LOCAL_SUBS, JSON.stringify(list.filter((s) => s.number !== number), null, 2));
   }
-  await gh(`/issues/${number}/comments`, { method: "POST", body: JSON.stringify({ body: comment }) });
+  // The mention is what notifies a signed-in suggester.
+  const login = parseSubmission((await gh(`/issues/${number}`)).body)?.github;
+  await gh(`/issues/${number}/comments`, { method: "POST", body: JSON.stringify({ body: login ? `@${login} ${comment}` : comment }) });
   await gh(`/issues/${number}`, {
     method: "PATCH",
     body: JSON.stringify({ state: "closed", state_reason: accepted ? "completed" : "not_planned" }),
