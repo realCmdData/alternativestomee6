@@ -1,6 +1,5 @@
 "use server";
-import { cookies } from "next/headers";
-import { SUGGESTER_COOKIE, signedLogin } from "@/lib/auth";
+import { currentSuggester } from "@/lib/auth";
 import { createSubmission } from "@/lib/github";
 
 export type SuggestState = { ok?: boolean; notify?: boolean; error?: string };
@@ -51,16 +50,19 @@ export async function suggest(_: SuggestState, form: FormData): Promise<SuggestS
   if (!["yes", "no"].includes(String(form.get("affiliated"))) || !["yes", "no"].includes(String(form.get("openSource"))))
     return { error: "Please answer whether you're connected to the bot and whether it's open source." };
   if (openSource && !isLink(s.repo)) return { error: "Please add a full https:// link to the source code." };
-  // The login comes from the signed cookie, never from the form.
+  // The login comes from the sealed cookie, never from the form.
+  let token: string | undefined;
   if (form.get("signedIn") && !form.get("anonymous")) {
-    s.github = signedLogin(SUGGESTER_COOKIE, (await cookies()).get(SUGGESTER_COOKIE)?.value) ?? "";
+    const who = await currentSuggester();
     // Don't quietly send it anonymously: they expect to hear back.
-    if (!s.github) return { error: "Your GitHub sign-in expired. Sign in again in a new tab and then send this, or choose to stay anonymous." };
+    if (!who) return { error: "Your GitHub sign-in expired. Sign in again in a new tab and then send this, or choose to stay anonymous." };
+    s.github = who.login;
+    token = who.token;
   }
   if (!(await captchaOk(clean(form.get("h-captcha-response"), 8000)))) return { error: "Please complete the captcha and send it again." };
 
   try {
-    await createSubmission(s);
+    await createSubmission(s, token);
     return { ok: true, notify: !!s.github };
   } catch (e) {
     console.error(e);

@@ -44,10 +44,10 @@ function Identity({ login, failed, preset }: { login: string | null; failed: boo
       {login ? (
         <>
           <input type="hidden" name="signedIn" value="yes" />
-          <FieldDescription>Signed in as <b className="text-foreground">@{login}</b>. Your username is shown publicly on the suggestion, and GitHub notifies you when we accept or decline it.</FieldDescription>
+          <FieldDescription>Signed in as <b className="text-foreground">@{login}</b>. We post the suggestion as a public GitHub issue from your account, and GitHub notifies you when we accept or decline it.</FieldDescription>
           <Field orientation="horizontal">
             <Checkbox id="anonymous" name="anonymous" />
-            <FieldLabel htmlFor="anonymous" className="font-normal">Stay anonymous (you won&apos;t be notified)</FieldLabel>
+            <FieldLabel htmlFor="anonymous" className="font-normal">Stay anonymous (we post it for you, and you won&apos;t be notified)</FieldLabel>
           </Field>
         </>
       ) : (
@@ -58,7 +58,7 @@ function Identity({ login, failed, preset }: { login: string | null; failed: boo
               <AlertDescription>GitHub didn&apos;t complete the sign-in. Try again, or send it anonymously.</AlertDescription>
             </Alert>
           )}
-          <FieldDescription>Sign in with GitHub to be notified when we accept or decline it. Your username is shown publicly on the suggestion. Without signing in you stay anonymous and won&apos;t be notified.</FieldDescription>
+          <FieldDescription>Sign in with GitHub to post it as an issue from your account and be notified when we accept or decline it. GitHub will ask for write access to your public repositories, the narrowest permission it offers for this; we only use it to open your suggestion. Without signing in you stay anonymous and won&apos;t be notified.</FieldDescription>
           <div>
             <Button variant="outline" size="lg" className="h-10 px-4" nativeButton={false} render={<a href={`/api/auth/login?next=suggest${preset ? `&feature=${preset}` : ""}`} />}>
               <GitHubMark />

@@ -12,6 +12,8 @@ export function GET(req: NextRequest) {
     state += `.suggest.${/^[a-z0-9-]{1,80}$/.test(feature) ? feature : ""}`;
   }
   const url = new URL("https://github.com/login/oauth/authorize");
+  // Lets us open the suggestion as them. Admin sign-in only needs to know who they are.
+  if (state.includes(".suggest.")) url.searchParams.set("scope", "public_repo");
   url.searchParams.set("client_id", clientId);
   url.searchParams.set("redirect_uri", `${req.nextUrl.origin}/api/auth/callback`);
   url.searchParams.set("state", state);

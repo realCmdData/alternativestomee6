@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 // The signature covers the cookie's name, so a token made for one cookie is worthless in another.
 const mac = (secret: string, cookie: string, payload: string) =>
@@ -18,4 +18,28 @@ export function readToken(secret: string, cookie: string, token: string): string
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null;
   const { login, exp } = JSON.parse(Buffer.from(payload, "base64url").toString());
   return exp > Date.now() / 1000 ? login : null;
+}
+
+// For what the browser has to carry but must not read, like a GitHub token. Bound to the cookie's name, like signToken.
+const key = (secret: string) => createHash("sha256").update(secret).digest();
+
+export function seal(secret: string, cookie: string, value: string, seconds: number) {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", key(secret), iv).setAAD(Buffer.from(cookie));
+  const data = Buffer.concat([cipher.update(JSON.stringify({ value, exp: Math.floor(Date.now() / 1000) + seconds })), cipher.final()]);
+  return Buffer.concat([iv, cipher.getAuthTag(), data]).toString("base64url");
+}
+
+/** The value in an unexpired box sealed for this cookie, else null. */
+export function unseal(secret: string, cookie: string, box: string): string | null {
+  const raw = Buffer.from(box, "base64url");
+  try {
+    const decipher = createDecipheriv("aes-256-gcm", key(secret), raw.subarray(0, 12), { authTagLength: 16 })
+      .setAAD(Buffer.from(cookie))
+      .setAuthTag(raw.subarray(12, 28));
+    const { value, exp } = JSON.parse(Buffer.concat([decipher.update(raw.subarray(28)), decipher.final()]).toString());
+    return exp > Date.now() / 1000 ? value : null;
+  } catch {
+    return null;
+  }
 }
