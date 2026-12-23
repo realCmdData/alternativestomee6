@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE, STATE_COOKIE, SUGGESTER_COOKIE, WEEK, cookieOpts, isAllowed, sign } from "@/lib/auth";
+import { SESSION_COOKIE, STATE_COOKIE, SUGGESTER_COOKIE, WEEK, cookieOpts, isAllowed, sealSuggester, sign } from "@/lib/auth";
 
 const HOUR = 60 * 60;
 
@@ -35,11 +35,11 @@ export async function GET(req: NextRequest) {
   const user = await fetch("https://api.github.com/user", {
     headers: { Authorization: `Bearer ${access_token}`, Accept: "application/vnd.github+json" },
   }).then((r) => r.json());
-  // The GitHub token is only used to learn who signed in; it is not stored.
+  // Only a suggester's GitHub token is kept (encrypted, in their own browser, for an hour). An admin's is not.
   if (!user?.login) return back("github");
   if (suggesting) {
     const res = back();
-    res.cookies.set(SUGGESTER_COOKIE, sign(SUGGESTER_COOKIE, user.login, HOUR), { ...cookieOpts, maxAge: HOUR });
+    res.cookies.set(SUGGESTER_COOKIE, sealSuggester({ login: user.login, token: access_token }, HOUR), { ...cookieOpts, maxAge: HOUR });
     return res;
   }
   if (!isAllowed(user.login)) return back("denied");

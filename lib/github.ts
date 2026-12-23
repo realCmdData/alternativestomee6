@@ -5,7 +5,7 @@ import path from "node:path";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import type { SiteData } from "./data";
-import { dataBlock, parseSubmission, type Submission } from "./submission";
+import { dataBlock, readSubmission, type Submission } from "./submission";
 
 // With GITHUB_TOKEN set, the repo is the database: edits become commits, submissions become issues.
 // Without it (local dev), the same calls read and write files on disk.
@@ -21,12 +21,12 @@ const blobSha = (text: string) =>
   createHash("sha1").update(`blob ${Buffer.byteLength(text)}\0`).update(text).digest("hex");
 const serialize = (d: SiteData) => JSON.stringify(d, null, 2) + "\n";
 
-async function gh<T = any>(route: string, init: RequestInit = {}): Promise<T> {
+async function gh<T = any>(route: string, init: RequestInit = {}, token = TOKEN): Promise<T> {
   const res = await fetch(`https://api.github.com/repos/${REPO}${route}`, {
     ...init,
     cache: "no-store",
     headers: {
-      Authorization: `Bearer ${TOKEN}`,
+      Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       ...(init.body ? { "Content-Type": "application/json" } : {}),
@@ -130,7 +130,8 @@ export async function commitData(opts: {
 
 export type OpenSubmission = Submission & { number: number; createdAt: string; link: string };
 
-export async function createSubmission(s: Submission) {
+/** With the suggester's token the issue is theirs: they are its author and GitHub keeps them posted. */
+export async function createSubmission(s: Submission, userToken?: string) {
   const body = [
     `**Bot:** ${s.name}`,
     `**Website:** ${s.url}`,
@@ -152,17 +153,19 @@ export async function createSubmission(s: Submission) {
     await fs.mkdir(path.dirname(LOCAL_SUBS), { recursive: true });
     return fs.writeFile(LOCAL_SUBS, JSON.stringify(list, null, 2));
   }
-  await gh("/issues", {
-    method: "POST",
-    body: JSON.stringify({ title: `Bot suggestion: ${s.name}`, body, labels: ["submission"] }),
-  });
+  const issue = { title: `Bot suggestion: ${s.name}`, body };
+  const labels = ["submission"];
+  if (!userToken) return gh("/issues", { method: "POST", body: JSON.stringify({ ...issue, labels }) });
+  const { number } = await gh("/issues", { method: "POST", body: JSON.stringify(issue) }, userToken);
+  // GitHub silently drops labels set by people without write access, so ours adds it.
+  await gh(`/issues/${number}/labels`, { method: "POST", body: JSON.stringify({ labels }) });
 }
 
 export async function listSubmissions(): Promise<OpenSubmission[]> {
   if (!TOKEN) return JSON.parse(await fs.readFile(LOCAL_SUBS, "utf8").catch(() => "[]"));
   const issues: any[] = await gh("/issues?labels=submission&state=open&per_page=100");
   return issues.flatMap((i) => {
-    const s = parseSubmission(i.body);
+    const s = readSubmission(i);
     return s ? [{ ...s, number: i.number, createdAt: i.created_at, link: i.html_url }] : [];
   });
 }
@@ -173,7 +176,7 @@ export async function closeSubmission(number: number, comment: string, accepted:
     return fs.writeFile(LOCAL_SUBS, JSON.stringify(list.filter((s) => s.number !== number), null, 2));
   }
   // The mention is what notifies a signed-in suggester.
-  const login = parseSubmission((await gh(`/issues/${number}`)).body)?.github;
+  const login = readSubmission(await gh(`/issues/${number}`))?.github;
   await gh(`/issues/${number}/comments`, { method: "POST", body: JSON.stringify({ body: login ? `@${login} ${comment}` : comment }) });
   await gh(`/issues/${number}`, {
     method: "PATCH",

@@ -32,7 +32,7 @@ To take your members' levels with you, see [Moving off MEE6](https://alternative
 
 ## Contributing
 
-The easiest way to add a bot is the [suggestion form](https://alternativestomee6.com/suggest). Suggestions become issues in this repo with the `submission` label, and approved ones are published on the site. Sign in with GitHub on the form to be notified when yours is accepted or declined, or send it anonymously.
+The easiest way to add a bot is the [suggestion form](https://alternativestomee6.com/suggest). Suggestions become issues in this repo with the `submission` label, and approved ones are published on the site. Sign in with GitHub on the form to open the issue from your own account and be notified when it is accepted or declined, or send it anonymously.
 
 You can also open a pull request that edits [`content/data.json`](content/data.json). Corrections are just as welcome, especially when a price has changed or a bot has gone downhill. Be honest and specific, and tell us if you're involved with the bot you're writing about.
 
